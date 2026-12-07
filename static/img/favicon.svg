@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Chinese Learning">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb3cf"/>
+      <stop offset=".58" stop-color="#c7b3ff"/>
+      <stop offset="1" stop-color="#9ff0e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#g)"/>
+  <text x="32" y="45" font-size="36" text-anchor="middle"
+        font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif"
+        fill="#2c1244">汉</text>
+</svg>

@@ -1,0 +1,107 @@
+{% load static fa %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FFF9FF">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}中文学习乐园 | یادگیری چینی{% endblock %}</title>
+
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;800&family=Noto+Sans+SC:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+  <link rel="stylesheet" href="{% static 'css/portal.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}" data-fav-url="{% url 'toggle-favorite' %}" data-event-url="{% url 'record-event' %}">
+  <div class="site">
+    <div class="top-strip">
+      <span class="pixel">★ Kawaii Chinese Wonderland ★</span>
+      <div class="strip-links">
+        <a href="{% url 'home' %}">🏠 首页</a>
+        <a href="{% url 'games' %}">🎮 游戏</a>
+        <a href="{% url 'api-word-list' %}">🔌 API</a>
+        {% if user.is_authenticated %}
+          <span class="badge badge--pink">🏆 {{ site_learned_count|fa }} یادگرفته</span>
+        {% else %}
+          <a href="{% url 'signup' %}">✨ ثبتنام</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <header>
+      <div class="hero">
+        <img class="hero-art" src="{% static 'img/hero-moon-sakura.png' %}" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <span class="hero-kicker">★ 学习乐园 ★</span>
+            <div class="hero-title">中文学习乐园</div>
+            <p class="hero-sub">Your Cute Chinese Learning Wonderland</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-tools">
+        <form class="search-form" method="get" action="{% url 'word-list' %}" role="search">
+          <input type="search" name="q" value="{{ request.GET.q|default:'' }}"
+                 placeholder="جستجو: 你好 / nǐ hǎo / سلام"
+                 aria-label="جستجوی واژه">
+          <button class="btn btn--sm" type="submit">🔍 جستجو</button>
+        </form>
+        {% if user.is_authenticated %}
+          <a class="user-pill" href="{% url 'profile' %}" title="پروفایل و تنظیمات">
+            <span class="user-avatar" aria-hidden="true">{{ portal_avatar }}</span>
+            <span>{{ portal_display_name }}</span>
+          </a>
+          <span class="badge badge--peach" title="زنجیره‌ی روزانه">🔥 {{ portal_stats.streak_days|fa }}</span>
+          <span class="badge badge--blue" title="امتیاز">⭐ {{ portal_stats.points|fa }}</span>
+          <a class="btn btn--sm btn--ghost" href="{% url 'profile' %}" aria-label="تنظیمات حساب">⚙️</a>
+          <form method="post" action="{% url 'logout' %}" style="margin:0">
+            {% csrf_token %}
+            <button class="btn btn--sm btn--ghost" type="submit">خروج</button>
+          </form>
+        {% else %}
+          <a class="btn btn--sm btn--pink" href="{% url 'signup' %}">✨ ثبتنام</a>
+          <a class="btn btn--sm" href="{% url 'login' %}">ورود</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <nav class="nav-wrap" id="site-nav" aria-label="منوی اصلی">
+      <div class="nav-head" id="nav-toggle" role="button" tabindex="0" aria-expanded="false">
+        <span>☰ منوی یادگیری</span><span class="pixel">MENU</span>
+      </div>
+      <div class="nav-list" id="nav-tabs">
+        {% for item in nav_items %}
+          <a class="nav-link {% if item.active %}is-active{% endif %}" href="{{ item.url }}"
+             {% if item.active %}aria-current="page"{% endif %}>
+            <span class="nav-icon" aria-hidden="true">{{ item.icon }}</span>
+            <span class="nav-zh">{{ item.label }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </nav>
+
+    {% if messages %}
+      <div class="flash-stack" role="status" aria-live="polite">
+        {% for message in messages %}
+          <div class="flash flash--{{ message.tags|default:'info' }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+    <footer class="site-footer">
+      <span class="zh">每天进步一点点</span> · Kawaii Chinese Wonderland · ساخته شده با عشق و چای 🍵
+    </footer>
+  </div>
+
+  <script src="{% static 'js/portal.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

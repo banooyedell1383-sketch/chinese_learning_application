@@ -1,0 +1,34 @@
+{% load fa %}
+<section class="profile-card profile-card--intro">
+  <div class="profile-card-head">
+    <div>
+      <p class="pixel">Favorites · 收藏</p>
+      <h2>علاقه‌مندی‌های من</h2>
+    </div>
+    <span class="profile-card-chip profile-card-chip--pink">💗 <span data-favorite-count>{{ favorites|length|fa }}</span> واژه</span>
+  </div>
+  <div class="profile-card-body">
+    <p class="profile-lead">
+      واژه‌هایی که قلابشان کرده‌ای، اینجا جمع می‌شوند. با زدن قلب، از این فهرست حذفشان کن.
+    </p>
+
+    {% if favorites %}
+      <div class="vgrid profile-favorites-grid" data-favorites-grid>
+        {% for word in favorites %}
+          {% include "partials/word_card.html" %}
+        {% endfor %}
+      </div>
+      <div class="profile-empty" data-favorites-empty hidden>
+        <span aria-hidden="true">💗</span>
+        <p>فهرست علاقه‌مندی‌هایت خالی شد. از دفتر واژه یک واژه‌ی تازه ذخیره کن.</p>
+        <a class="btn btn--sm" href="{% url 'word-list' %}">رفتن به دفتر واژه</a>
+      </div>
+    {% else %}
+      <div class="profile-empty">
+        <span aria-hidden="true">💗</span>
+        <p>هنوز واژه‌ای ذخیره نکرده‌ای. روی قلب کارت‌ها بزن تا اینجا ظاهر شوند.</p>
+        <a class="btn btn--sm" href="{% url 'word-list' %}">دیدن واژه‌ها</a>
+      </div>
+    {% endif %}
+  </div>
+</section>

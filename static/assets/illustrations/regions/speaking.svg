@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 250" role="img" aria-label="دهکده‌ی گفتار با خانه‌های چینی، گربه‌ی خوش‌شانس و کودکان در حال گفتگو">
+  <!--
+    تصویرسازی منطقه‌ی «دهکده‌ی گفتار» — خانه‌های دنج چینی، گربه‌ی مانکی‌نکو
+    روی بام، دو کودک در حال گفتگو و حباب‌های خالی گفتار.
+    حباب‌ها عمداً بدون متن‌اند تا حس «تمرین گفتن» بدهند.
+  -->
+  <defs>
+    <linearGradient id="speak-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF0F7"/>
+      <stop offset="1" stop-color="#EAF8FF"/>
+    </linearGradient>
+    <linearGradient id="speak-grass" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#D4F7E3"/>
+      <stop offset=".55" stop-color="#A3E5C2"/>
+      <stop offset="1" stop-color="#6FC79B"/>
+    </linearGradient>
+    <linearGradient id="speak-rock" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#DCD0F6"/>
+      <stop offset=".6" stop-color="#B39BE1"/>
+      <stop offset="1" stop-color="#866BBC"/>
+    </linearGradient>
+    <linearGradient id="speak-roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7A6499"/>
+      <stop offset="1" stop-color="#4B3865"/>
+    </linearGradient>
+    <linearGradient id="speak-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF8"/>
+      <stop offset="1" stop-color="#F3E6D7"/>
+    </linearGradient>
+    <linearGradient id="speak-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF9FB9"/>
+      <stop offset="1" stop-color="#DF5A81"/>
+    </linearGradient>
+    <linearGradient id="speak-bubble" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F3E8FF"/>
+    </linearGradient>
+    <linearGradient id="speak-pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE0EF"/>
+      <stop offset="1" stop-color="#FFAFCB"/>
+    </linearGradient>
+    <linearGradient id="speak-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DDF2FF"/>
+      <stop offset="1" stop-color="#8FCBF0"/>
+    </linearGradient>
+    <filter id="speak-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#4A316B" flood-opacity=".22"/>
+    </filter>
+    <filter id="speak-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <rect width="340" height="250" fill="url(#speak-sky)" opacity=".55"/>
+
+  <!-- ابرها -->
+  <g fill="#FFFFFF" opacity=".9">
+    <ellipse cx="50" cy="214" rx="46" ry="16"/>
+    <ellipse cx="86" cy="207" rx="27" ry="12"/>
+    <ellipse cx="290" cy="212" rx="44" ry="15"/>
+    <ellipse cx="256" cy="206" rx="25" ry="11"/>
+  </g>
+
+  <!-- جزیره -->
+  <ellipse cx="170" cy="230" rx="94" ry="12" fill="#7C5FB0" opacity=".2" filter="url(#speak-soft)"/>
+  <path d="M66 162 C80 148 112 143 170 143 C232 143 262 149 274 163 C266 199 230 226 170 235 C110 226 74 199 66 162 Z" fill="url(#speak-rock)" filter="url(#speak-shadow)"/>
+  <path d="M86 177 C110 196 140 205 170 207 C204 204 234 194 258 176 C250 201 220 220 170 228 C120 220 96 201 86 177 Z" fill="#7356A0" opacity=".35"/>
+  <path d="M94 172 C118 162 146 158 170 158 C198 158 224 163 248 174" fill="none" stroke="#ECDFFF" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <path d="M62 155 C74 139 112 131 170 131 C230 131 268 140 278 156 C260 175 224 184 170 184 C116 184 80 174 62 155 Z" fill="url(#speak-grass)"/>
+  <path d="M78 156 C100 147 132 143 170 143 C212 143 244 148 264 158" fill="none" stroke="#E9FFF3" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+
+  <!-- خانه‌ی چپ -->
+  <g filter="url(#speak-shadow)">
+    <rect x="74" y="132" width="64" height="42" rx="6" fill="url(#speak-wall)"/>
+    <rect x="82" y="140" width="12" height="34" rx="4" fill="url(#speak-red)"/>
+    <rect x="118" y="140" width="12" height="34" rx="4" fill="url(#speak-red)"/>
+    <path d="M64 134 C78 122 96 116 106 116 C116 116 134 122 148 134 C132 127 120 125 106 125 C92 125 80 127 64 134 Z" fill="url(#speak-roof)"/>
+    <path d="M58 134 C74 118 92 110 106 110 C120 110 138 118 154 134 C136 124 120 120 106 120 C92 120 76 124 58 134 Z" fill="#8F79AD"/>
+    <path d="M68 126 C82 114 94 108 106 108 C118 108 130 114 144 126" fill="none" stroke="#F2E8FF" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <rect x="96" y="146" width="16" height="16" rx="5" fill="#B7DCF9" stroke="#8BB8DE" stroke-width="1.4"/>
+    <path d="M100 174 L100 163 C100 156 108 156 108 163 L108 174 Z" fill="#8A6FBE"/>
+    <circle cx="126" cy="160" r="2.2" fill="#FFD978"/>
+  </g>
+
+  <!-- خانه‌ی راست با گربه روی بام -->
+  <g filter="url(#speak-shadow)">
+    <rect x="190" y="136" width="66" height="38" rx="6" fill="url(#speak-wall)"/>
+    <rect x="198" y="144" width="12" height="30" rx="4" fill="url(#speak-red)"/>
+    <rect x="236" y="144" width="12" height="30" rx="4" fill="url(#speak-red)"/>
+    <path d="M180 138 C194 126 214 120 224 120 C234 120 252 126 266 138 C250 131 238 129 224 129 C210 129 196 131 180 138 Z" fill="url(#speak-roof)"/>
+    <path d="M174 138 C190 122 208 114 224 114 C240 114 258 122 272 138 C254 128 238 124 224 124 C210 124 194 128 174 138 Z" fill="#8F79AD"/>
+    <path d="M184 130 C198 118 210 112 224 112 C238 112 250 118 264 130" fill="none" stroke="#F2E8FF" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <rect x="214" y="148" width="15" height="15" rx="5" fill="#B7DCF9" stroke="#8BB8DE" stroke-width="1.4"/>
+    <circle cx="206" cy="160" r="2.2" fill="#FFD978"/>
+  </g>
+
+  <!-- گربه‌ی خوش‌شانس روی بام -->
+  <g filter="url(#speak-shadow)">
+    <ellipse cx="224" cy="112" rx="12" ry="6" fill="#4A316B" opacity=".12" filter="url(#speak-soft)"/>
+    <ellipse cx="224" cy="104" rx="10" ry="9" fill="#FFFDFF" stroke="#E7D8FA" stroke-width="1.4"/>
+    <circle cx="224" cy="96" r="8" fill="#FFFDFF" stroke="#E7D8FA" stroke-width="1.4"/>
+    <path d="M218 91 L216 84 L222 88 Z" fill="#FFFDFF" stroke="#E7D8FA" stroke-width="1.2"/>
+    <path d="M230 91 L232 84 L226 88 Z" fill="#FFFDFF" stroke="#E7D8FA" stroke-width="1.2"/>
+    <g fill="#49365F">
+      <ellipse cx="221" cy="96" rx="1.4" ry="1.8"/>
+      <ellipse cx="227" cy="96" rx="1.4" ry="1.8"/>
+    </g>
+    <path d="M222.5 99 C223.5 100 224.5 100 225.5 99" fill="none" stroke="#49365F" stroke-width="1.1" stroke-linecap="round"/>
+    <ellipse cx="216" cy="101" rx="2.2" ry="2.6" fill="#FFD978"/>
+    <path d="M234 106 C240 102 242 96 238 92" fill="none" stroke="#FFD978" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- دو کودک در حال گفتگو -->
+  <g filter="url(#speak-shadow)">
+    <!-- کودک چپ -->
+    <ellipse cx="134" cy="213" rx="26" ry="5" fill="#4A316B" opacity=".14" filter="url(#speak-soft)"/>
+    <path d="M118 190 C112 178 112 168 118 164 C124 160 130 170 128 182" fill="#FFD5E8" stroke="#E9AECB" stroke-width="1.6"/>
+    <ellipse cx="134" cy="188" rx="19" ry="21" fill="url(#speak-pink)" stroke="#E9AECB" stroke-width="1.6"/>
+    <circle cx="134" cy="164" r="16" fill="#FFE7CF" stroke="#E3B98F" stroke-width="1.6"/>
+    <path d="M118 160 C120 148 148 148 150 160 C144 154 124 154 118 160 Z" fill="#6B4A56"/>
+    <g fill="#49365F">
+      <ellipse cx="128" cy="164" rx="2.2" ry="2.8"/>
+      <ellipse cx="140" cy="164" rx="2.2" ry="2.8"/>
+    </g>
+    <circle cx="128.8" cy="163" r=".8" fill="#fff"/>
+    <circle cx="140.8" cy="163" r=".8" fill="#fff"/>
+    <path d="M130 170 C132 172 136 172 138 170" fill="none" stroke="#49365F" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="124" cy="169" r="2.4" fill="#FFB7D2" opacity=".8"/>
+    <circle cx="144" cy="169" r="2.4" fill="#FFB7D2" opacity=".8"/>
+    <path d="M124 198 C120 202 120 208 124 211" fill="none" stroke="#FFE7CF" stroke-width="4" stroke-linecap="round"/>
+    <path d="M144 198 C148 202 148 208 144 211" fill="none" stroke="#FFE7CF" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- کودک راست -->
+    <ellipse cx="204" cy="213" rx="26" ry="5" fill="#4A316B" opacity=".14" filter="url(#speak-soft)"/>
+    <path d="M220 190 C226 178 226 168 220 164 C214 160 208 170 210 182" fill="#CDE9FF" stroke="#9CC8EB" stroke-width="1.6"/>
+    <ellipse cx="204" cy="188" rx="19" ry="21" fill="url(#speak-blue)" stroke="#9CC8EB" stroke-width="1.6"/>
+    <circle cx="204" cy="164" r="16" fill="#FFE7CF" stroke="#E3B98F" stroke-width="1.6"/>
+    <path d="M188 160 C190 148 218 148 220 160 C214 154 194 154 188 160 Z" fill="#4A316B"/>
+    <g fill="#49365F">
+      <ellipse cx="198" cy="164" rx="2.2" ry="2.8"/>
+      <ellipse cx="210" cy="164" rx="2.2" ry="2.8"/>
+    </g>
+    <circle cx="198.8" cy="163" r=".8" fill="#fff"/>
+    <circle cx="210.8" cy="163" r=".8" fill="#fff"/>
+    <path d="M200 170 C202 172 206 172 208 170" fill="none" stroke="#49365F" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="194" cy="169" r="2.4" fill="#FFB7D2" opacity=".8"/>
+    <circle cx="214" cy="169" r="2.4" fill="#FFB7D2" opacity=".8"/>
+    <path d="M194 198 C190 202 190 208 194 211" fill="none" stroke="#FFE7CF" stroke-width="4" stroke-linecap="round"/>
+    <path d="M214 198 C218 202 218 208 214 211" fill="none" stroke="#FFE7CF" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- حباب‌های گفتار خالی -->
+  <g filter="url(#speak-shadow)">
+    <path d="M106 128 C106 118 118 112 132 112 C146 112 158 118 158 128 C158 138 146 144 132 144 C128 144 124 143 120 142 L112 148 L114 139 C109 136 106 132 106 128 Z" fill="url(#speak-bubble)" stroke="#C9A8F5" stroke-width="1.8"/>
+    <g fill="#C9A8F5">
+      <circle cx="124" cy="128" r="2.4"/>
+      <circle cx="132" cy="128" r="2.4"/>
+      <circle cx="140" cy="128" r="2.4"/>
+    </g>
+    <path d="M188 118 C188 108 200 102 214 102 C228 102 240 108 240 118 C240 128 228 134 214 134 C210 134 206 133 202 132 L194 138 L196 129 C191 126 188 122 188 118 Z" fill="url(#speak-bubble)" stroke="#9CC8EB" stroke-width="1.8"/>
+    <g fill="#9CC8EB">
+      <circle cx="206" cy="118" r="2.4"/>
+      <circle cx="214" cy="118" r="2.4"/>
+      <circle cx="222" cy="118" r="2.4"/>
+    </g>
+  </g>
+
+  <!-- فانوس‌های آویزان -->
+  <g>
+    <path d="M62 118 C90 104 120 100 148 104" fill="none" stroke="#7A5AA7" stroke-width="2" opacity=".7"/>
+    <g>
+      <path d="M82 108 L82 114" stroke="#7A5AA7" stroke-width="2"/>
+      <ellipse cx="82" cy="121" rx="6" ry="7.5" fill="#FF8FAE"/>
+      <ellipse cx="82" cy="121" rx="2.8" ry="5" fill="#FFD3E0" opacity=".75"/>
+    </g>
+    <g>
+      <path d="M130 104 L130 110" stroke="#7A5AA7" stroke-width="2"/>
+      <ellipse cx="130" cy="117" rx="6" ry="7.5" fill="#FF8FAE"/>
+      <ellipse cx="130" cy="117" rx="2.8" ry="5" fill="#FFD3E0" opacity=".75"/>
+    </g>
+  </g>
+
+  <!-- شکوفه و جرقه -->
+  <g>
+    <path d="M270 66 C280 58 292 62 292 72 C292 82 280 86 270 78 C260 86 248 82 248 72 C248 62 260 58 270 66 Z" fill="#FFB7D2" opacity=".9"/>
+    <circle cx="270" cy="72" r="5" fill="#FFF3B0"/>
+    <path d="M58 62 L60 68 L66 70 L60 72 L58 78 L56 72 L50 70 L56 68 Z" fill="#FFD978" opacity=".9"/>
+    <circle cx="304" cy="96" r="2.6" fill="#C9A8F5" opacity=".8"/>
+    <circle cx="36" cy="94" r="2.2" fill="#FFB7D2" opacity=".9"/>
+  </g>
+</svg>

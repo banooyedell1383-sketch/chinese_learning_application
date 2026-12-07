@@ -1,0 +1,135 @@
+{% load fa %}
+<section class="profile-card profile-card--intro">
+  <div class="profile-card-head">
+    <div>
+      <p class="pixel">Learning goals · 学习目标</p>
+      <h2>اهداف یادگیری من</h2>
+    </div>
+    <span class="profile-card-chip profile-card-chip--pink">🎯 {{ target_display }}</span>
+  </div>
+  <div class="profile-card-body">
+    <div class="profile-goal-grid">
+      <div class="profile-goal-card">
+        <span class="profile-goal-icon" aria-hidden="true">🗣️</span>
+        <div>
+          <span class="pixel">Why Chinese?</span>
+          <h3>{{ goal_display }}</h3>
+          <p>این هدف، رنگ و مسیر تمرین‌های تو را مشخص می‌کند.</p>
+        </div>
+      </div>
+      <div class="profile-goal-card">
+        <span class="profile-goal-icon" aria-hidden="true">⏱</span>
+        <div>
+          <span class="pixel">Daily rhythm</span>
+          <h3>{{ daily_minutes_display }}</h3>
+          <p>هدف امروز: {{ stats.today_count|fa }} از {{ stats.today_count|add:stats.goal_remaining|fa }} مرور.</p>
+          <div class="progress progress--thin" role="progressbar"
+               aria-label="هدف روزانه"
+               aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ stats.goal_percent }}">
+            <i style="width: {{ stats.goal_percent }}%"></i>
+          </div>
+        </div>
+      </div>
+      <div class="profile-goal-card">
+        <span class="profile-goal-icon" aria-hidden="true">🈶</span>
+        <div>
+          <span class="pixel">Current level</span>
+          <h3>{{ current_level_display }}</h3>
+          <p>از همین سطح ادامه بده؛ سطح را هر وقت خواستی عوض کن.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if target_level %}
+<section class="profile-card">
+  <div class="profile-card-head">
+    <div>
+      <p class="pixel">Target HSK</p>
+      <h2>مسیر تا {{ target_display }} <span class="zh" lang="zh">目标之路</span></h2>
+    </div>
+    <span class="profile-card-chip profile-card-chip--mint">{{ target_level.percent|fa }}٪ این سطح</span>
+  </div>
+  <div class="profile-card-body">
+    <div class="profile-target-banner">
+      <span class="profile-target-mark" aria-hidden="true">🏯</span>
+      <div>
+        <h3>{{ target_level.name }} · HSK {{ target_level.number|fa }}</h3>
+        <p>{{ target_level.learned|fa }} از {{ target_level.total|fa }} واژه‌ی این سطح را یاد گرفته‌ای. {{ target_level.status_fa }}.</p>
+      </div>
+      <strong>{{ target_level.percent|fa }}٪</strong>
+    </div>
+    <div class="progress" role="progressbar" aria-label="پیشرفت تا هدف HSK"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ target_level.percent }}">
+      <i style="width: {{ target_level.percent }}%"></i>
+    </div>
+    <div class="profile-goal-steps">
+      {% for level in game.hsk_levels %}
+        <span class="profile-goal-step{% if level.number == profile.target_hsk %} is-target{% elif level.percent >= 100 %} is-done{% elif level.percent %} is-started{% endif %}">
+          HSK {{ level.number|fa }}
+        </span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<form class="profile-edit-form" method="post" novalidate>
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+    <div class="alert" role="alert">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>
+      <div>{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+    </div>
+  {% endif %}
+
+  <section class="profile-card">
+    <div class="profile-card-head">
+      <div>
+        <p class="pixel">Set your course</p>
+        <h2>تنظیم هدف‌ها <span class="zh" lang="zh">设置目标</span></h2>
+      </div>
+      <span class="profile-card-chip profile-card-chip--blue">✏️ قابل ویرایش</span>
+    </div>
+    <div class="profile-card-body">
+      <div class="profile-learning-grid">
+        <div class="field {% if form.prior_study.errors %}has-error{% endif %}">
+          <label for="{{ form.prior_study.id_for_label }}">پیشینه‌ی یادگیری</label>
+          {{ form.prior_study }}
+          {% for error in form.prior_study.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="field {% if form.current_level.errors %}has-error{% endif %}">
+          <label for="{{ form.current_level.id_for_label }}">سطح فعلی</label>
+          {{ form.current_level }}
+          {% for error in form.current_level.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="field {% if form.target_hsk.errors %}has-error{% endif %}">
+          <label for="{{ form.target_hsk.id_for_label }}">هدف HSK</label>
+          {{ form.target_hsk }}
+          {% for error in form.target_hsk.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="field {% if form.goal.errors %}has-error{% endif %}">
+          <label for="{{ form.goal.id_for_label }}">هدف یادگیری</label>
+          {{ form.goal }}
+          {% for error in form.goal.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="field {% if form.daily_minutes.errors %}has-error{% endif %}">
+          <label for="{{ form.daily_minutes.id_for_label }}">زمان روزانه</label>
+          {{ form.daily_minutes }}
+          {% for error in form.daily_minutes.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+      </div>
+      <p class="profile-hint-card">
+        <span aria-hidden="true">🌱</span>
+        هدف‌ها را واقعی انتخاب کن؛ می‌توانی هر وقت خواستی همین‌جا عوضشان کنی.
+      </p>
+    </div>
+  </section>
+
+  <div class="profile-form-actions">
+    <button class="btn" type="submit">ذخیره‌ی اهداف</button>
+    <a class="btn btn--sm btn--ghost" href="{% url 'profile' %}">بازگشت به پروفایل</a>
+  </div>
+</form>

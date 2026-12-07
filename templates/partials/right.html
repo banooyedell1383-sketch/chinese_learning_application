@@ -1,0 +1,65 @@
+{% load fa %}
+<aside class="rail rail-right">
+  <section class="widget">
+    <h2 class="widget-bar"><span aria-hidden="true">✿</span> پیشرفت</h2>
+    <div class="widget-body mini-stats">
+      <p><span>پیشرفت کل</span><strong>{{ portal_progress|fa }}٪</strong></p>
+      <p><span>مرور ثبت‌شده</span><strong>{{ portal_stats.reviewed|fa }}</strong></p>
+      <p><span>واژه یادگرفته</span><strong>{{ portal_stats.learned|fa }}</strong></p>
+      <p><span>سطح فعلی</span><strong>HSK {{ portal_level|fa }}</strong></p>
+    </div>
+  </section>
+
+  <section class="widget">
+    <h2 class="widget-bar"><span aria-hidden="true">福</span> واژه روز</h2>
+    <div class="widget-body wotd">
+      {% if portal_daily %}
+        <p class="wotd-hanzi zh" lang="zh">{{ portal_daily.hanzi }}</p>
+        <p class="wotd-py" dir="ltr">{{ portal_daily.pinyin }}</p>
+        <p class="wotd-mean">{{ portal_daily.translation }}</p>
+        <button class="speak" type="button" data-speak="{{ portal_daily.hanzi }}">پخش تلفظ</button>
+      {% else %}
+        <p class="muted">هنوز واژه‌ای در دفتر نیست.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="widget">
+    <h2 class="widget-bar"><span aria-hidden="true">☾</span> {{ portal_calendar.month }} {{ portal_calendar.year|fa }}</h2>
+    <div class="widget-body">
+      <div class="cal" aria-label="روزهای مطالعه این ماه">
+        <span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span>
+        {% for cell in portal_calendar.cells %}
+          {% if cell.blank %}
+            <span class="cal-day is-blank"></span>
+          {% else %}
+            <span class="cal-day{% if cell.active %} is-done{% endif %}{% if cell.today %} is-today{% endif %}">{{ cell.day|fa }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <p class="muted">روزهای رنگی، روزهایی هستند که مرور ثبت شده.</p>
+    </div>
+  </section>
+
+  <section class="widget">
+    <h2 class="widget-bar"><span aria-hidden="true">🔔</span> یادآوری</h2>
+    <div class="widget-body reminders">
+      {% if portal_stats.goal_remaining %}
+        <a href="{% url 'study' %}">مرور فلش‌کارت · {{ portal_stats.goal_remaining|fa }} واژه مانده</a>
+      {% else %}
+        <a href="{% url 'study' %}">یک دور مرور دیگر</a>
+      {% endif %}
+      <a href="{% url 'listening' %}">تمرین شنیدن امروز</a>
+      <a href="{% url 'speaking' %}">جمله‌های گفتاری</a>
+    </div>
+  </section>
+
+  <section class="widget">
+    <h2 class="widget-bar"><span aria-hidden="true">♥</span> انگیزه امروز</h2>
+    <div class="widget-body quote-box">
+      <p class="zh" lang="zh">{{ portal_motivation.zh }}</p>
+      <p class="py" dir="ltr">{{ portal_motivation.pinyin }}</p>
+      <p>{{ portal_motivation.fa }}</p>
+    </div>
+  </section>
+</aside>

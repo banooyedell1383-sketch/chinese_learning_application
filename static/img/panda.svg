@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Cute panda mascot">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF9FF"/><stop offset="1" stop-color="#F0E4FF"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="80" cy="144" rx="52" ry="9" fill="#C9A8F5" opacity=".2"/>
+  <circle cx="38" cy="40" r="18" fill="#49365F"/>
+  <circle cx="122" cy="40" r="18" fill="#49365F"/>
+  <circle cx="80" cy="78" r="55" fill="url(#g)" stroke="#B995E8" stroke-width="3"/>
+  <ellipse cx="80" cy="94" rx="34" ry="27" fill="#F6EBFF"/>
+  <ellipse cx="55" cy="70" rx="13" ry="16" fill="#49365F" transform="rotate(-20 55 70)"/>
+  <ellipse cx="105" cy="70" rx="13" ry="16" fill="#49365F" transform="rotate(20 105 70)"/>
+  <circle cx="58" cy="70" r="4" fill="#FFF9FF"/><circle cx="102" cy="70" r="4" fill="#FFF9FF"/>
+  <ellipse cx="80" cy="88" rx="7" ry="5" fill="#49365F"/>
+  <path d="M68 100 Q80 112 92 100" stroke="#49365F" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="38" cy="88" rx="9" ry="6" fill="#FFB7D2" opacity=".75"/>
+  <ellipse cx="122" cy="88" rx="9" ry="6" fill="#FFB7D2" opacity=".75"/>
+  <path d="M26 112 Q80 152 134 112 Q128 148 80 148 Q32 148 26 112Z" fill="#FFD5E8" stroke="#B995E8" stroke-width="3"/>
+  <circle cx="80" cy="128" r="8" fill="#FFF9FF" opacity=".9"/>
+  <text x="80" y="134" font-size="12" text-anchor="middle" fill="#8F73C9" font-family="serif">福</text>
+</svg>

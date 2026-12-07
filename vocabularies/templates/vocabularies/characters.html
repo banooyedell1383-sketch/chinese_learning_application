@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load fa %}
+
+{% block title %}کاراکترها | 中文学习乐园{% endblock %}
+
+{% block content %}
+  <header class="page-intro">
+    <div>
+      <p class="pixel">Characters</p>
+      <h1 class="zh" lang="zh">汉字学习</h1>
+      <p class="muted">کاراکتر را ببین، ریشه‌اش را بخوان و روی تخته‌ی مربعی بنویس. {{ all_words|fa }} واژه در دفتر است؛ اینجا {{ words|length|fa }} تای اول را تمرین می‌کنی.</p>
+    </div>
+  </header>
+
+  {% if selected %}
+    <div class="char-layout">
+      <nav class="char-list" aria-label="انتخاب کاراکتر">
+        {% for word in words %}
+          <a class="char-link{% if word.id == selected.id %} is-active{% endif %}" href="{% url 'characters' %}?word={{ word.id }}" lang="zh">{{ word.hanzi }}</a>
+        {% endfor %}
+      </nav>
+
+      <section class="widget char-detail">
+        <h2 class="widget-bar">{{ selected.hanzi }} · HSK {{ selected.hsk_level|fa }}</h2>
+        <div class="widget-body char-detail-body">
+          <p class="char-hero zh" lang="zh">{{ selected.hanzi }}</p>
+          <p class="daily-py" dir="ltr">{{ selected.pinyin }}</p>
+          <p>{{ selected.translation }}</p>
+          {% if selected.english %}<p class="vcard-en" dir="ltr">{{ selected.english }}</p>{% endif %}
+          <p class="muted">ریشه: <span class="zh" lang="zh">{{ radical }}</span></p>
+          {% if selected.example %}<p class="vcard-ex zh" lang="zh">{{ selected.example }}</p>{% endif %}
+          <div class="row">
+            <button class="speak" type="button" data-speak="{{ selected.hanzi }}">پخش تلفظ</button>
+            <button class="fav{% if selected.is_favorite %} is-on{% endif %}" type="button" data-favorite="{{ selected.id }}" aria-pressed="{% if selected.is_favorite %}true{% else %}false{% endif %}" aria-label="ذخیره کاراکتر">♥ ذخیره</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="widget">
+        <h2 class="widget-bar">تخته نوشتن</h2>
+        <div class="widget-body">
+          <p class="muted">کاراکتر کم‌رنگ راهنمای جای خط است. با ماوس یا انگشت روی آن بنویس.</p>
+          <div class="trace" id="trace-pad" data-track="character" data-track-ref="{{ selected.hanzi }}">
+            <span class="trace-ghost zh" lang="zh">{{ selected.hanzi }}</span>
+            <canvas id="trace-canvas" width="320" height="320" aria-label="تخته تمرین نوشتن"></canvas>
+          </div>
+          <button class="btn btn--sm btn--ghost" type="button" id="trace-clear">پاک کردن تخته</button>
+        </div>
+      </section>
+    </div>
+  {% else %}
+    <p class="muted">هنوز کاراکتری برای تمرین ثبت نشده است.</p>
+  {% endif %}
+{% endblock %}

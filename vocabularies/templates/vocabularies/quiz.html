@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load fa %}
+
+{% block title %}{% if mode == "listening" %}شنیدن{% else %}آزمون{% endif %} | 中文学习乐园{% endblock %}
+
+{% block content %}
+  <header class="page-intro">
+    <div>
+      <p class="pixel">{% if mode == "listening" %}Listening{% else %}Quiz{% endif %}</p>
+      <h1 class="zh" lang="zh">{% if mode == "listening" %}听力练习{% else %}词汇小测{% endif %}</h1>
+      <p class="muted">
+        {% if mode == "listening" %}
+          صدا را بشنو و معنی درست را انتخاب کن. جواب در پیشرفت واژه‌ها ثبت می‌شود.
+        {% else %}
+          معنی درست را انتخاب کن. توضیح جمله بعد از جواب می‌آید.
+        {% endif %}
+      </p>
+    </div>
+  </header>
+
+  <nav class="pills" aria-label="سطح آزمون">
+    <a class="pill{% if not current_level %} is-active{% endif %}" href="?">همه</a>
+    {% for number in "123456"|make_list %}
+      <a class="pill{% if current_level|stringformat:'s' == number %} is-active{% endif %}" href="?level={{ number }}">HSK {{ number|fa }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if questions %}
+    <section id="quiz-app" data-mode="{{ mode }}" data-submit-url="{% url 'submit-review' %}" data-retry="{{ request.get_full_path }}">
+      {{ questions|json_script:"quiz-data" }}
+      <div id="quiz-root"></div>
+    </section>
+  {% else %}
+    <p class="muted">برای این سطح سؤال کافی نیست. سطح دیگری را انتخاب کن.</p>
+  {% endif %}
+{% endblock %}

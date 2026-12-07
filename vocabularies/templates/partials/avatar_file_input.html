@@ -1,0 +1,7 @@
+{% if widget.is_initial %}
+  <label class="avatar-clear-choice" for="{{ widget.checkbox_id }}">
+    <input type="checkbox" name="{{ widget.checkbox_name }}" id="{{ widget.checkbox_id }}"{% if widget.attrs.disabled %} disabled{% endif %}{% if widget.attrs.checked %} checked{% endif %}>
+    <span>حذف عکس فعلی</span>
+  </label>
+{% endif %}
+<input type="file" name="{{ widget.name }}"{% include "django/forms/widgets/attrs.html" %}>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}دستور زبان | 中文学习乐园{% endblock %}
+
+{% block content %}
+  <header class="page-intro">
+    <div>
+      <p class="pixel">Grammar</p>
+      <h1 class="zh" lang="zh">语法学习</h1>
+      <p class="muted">ساختار را بخوان، جمله‌ی نمونه را بشنو و بعد در فلش‌کارت تمرین کن.</p>
+    </div>
+    <a class="btn btn--sm" href="{% url 'study' %}">تمرین واژه‌های همین ساختارها</a>
+  </header>
+
+  <div class="stack">
+    {% for point in points %}
+      <details class="widget grammar" data-track="grammar" data-track-ref="grammar-{{ forloop.counter }}"{% if forloop.first %} open{% endif %}>
+        <summary class="widget-bar">{{ point.title }}</summary>
+        <div class="widget-body">
+          <p class="grammar-zh zh" lang="zh">{{ point.chinese }}</p>
+          <p class="daily-py" dir="ltr">{{ point.pinyin }}</p>
+          <p>{{ point.fa }}</p>
+          <p class="tip">{{ point.tip }}</p>
+          <button class="speak" type="button" data-speak="{{ point.chinese }}">پخش جمله</button>
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+{% endblock %}

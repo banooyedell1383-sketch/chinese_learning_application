@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="باغ یادگیری پاستلی با چمن، درخت شکوفه، حوض و پرچین بامبو">
+  <!--
+    پس‌زمینه‌ی باغ یادگیری. عمداً فضای مرکزی خالی است تا گل‌ها، جوانه‌ها،
+    ستاره‌ها و فانوس‌های واقعی کاربر روی آن چیده شوند.
+  -->
+  <defs>
+    <linearGradient id="gd-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EAF8FF"/><stop offset="1" stop-color="#FFF3FA"/>
+    </linearGradient>
+    <linearGradient id="gd-grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9F3DA"/><stop offset="1" stop-color="#7FCCA1"/>
+    </linearGradient>
+    <linearGradient id="gd-hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9F6E5"/><stop offset="1" stop-color="#A8E3C2"/>
+    </linearGradient>
+    <linearGradient id="gd-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8F3FF"/><stop offset="1" stop-color="#8FD3F2"/>
+    </linearGradient>
+    <linearGradient id="gd-trunk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C58F7C"/><stop offset="1" stop-color="#9E6A5C"/>
+    </linearGradient>
+    <linearGradient id="gd-pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE3F0"/><stop offset="1" stop-color="#FFAFCB"/>
+    </linearGradient>
+    <radialGradient id="gd-glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFF7D1" stop-opacity=".95"/><stop offset="1" stop-color="#FFF7D1" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="gd-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <rect width="600" height="240" fill="url(#gd-sky)"/>
+  <circle cx="500" cy="42" r="40" fill="url(#gd-glow)"/>
+  <circle cx="500" cy="42" r="18" fill="#FFF7D9" opacity=".9"/>
+
+  <g fill="#FFFFFF" opacity=".85">
+    <ellipse cx="110" cy="44" rx="42" ry="14"/>
+    <ellipse cx="142" cy="39" rx="24" ry="10"/>
+    <ellipse cx="360" cy="36" rx="34" ry="12"/>
+    <ellipse cx="386" cy="33" rx="20" ry="9"/>
+  </g>
+
+  <path d="M0 112 Q120 70 250 108 T520 100 T600 108 L600 240 L0 240 Z" fill="url(#gd-hill)" opacity=".8"/>
+  <path d="M0 140 Q150 112 300 138 T600 132 L600 240 L0 240 Z" fill="url(#gd-grass)"/>
+
+  <!-- پرچین بامبو -->
+  <g stroke="#8FD3AE" stroke-width="7" stroke-linecap="round" opacity=".65">
+    <path d="M40 150 L40 108"/><path d="M58 152 L58 114"/><path d="M76 154 L76 120"/>
+    <path d="M520 150 L520 108"/><path d="M538 152 L538 114"/><path d="M556 154 L556 120"/>
+  </g>
+  <g fill="#B7EBD2" opacity=".7">
+    <ellipse cx="32" cy="112" rx="12" ry="4" transform="rotate(22 32 112)"/>
+    <ellipse cx="50" cy="118" rx="11" ry="4" transform="rotate(-20 50 118)"/>
+    <ellipse cx="528" cy="112" rx="12" ry="4" transform="rotate(-22 528 112)"/>
+    <ellipse cx="546" cy="118" rx="11" ry="4" transform="rotate(20 546 118)"/>
+  </g>
+
+  <!-- درخت شکوفه -->
+  <g>
+    <path d="M96 168 C98 130 92 110 80 90" stroke="url(#gd-trunk)" stroke-width="12" stroke-linecap="round"/>
+    <path d="M92 132 C78 120 68 114 58 110" stroke="url(#gd-trunk)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M94 144 C110 130 122 124 134 122" stroke="url(#gd-trunk)" stroke-width="8" stroke-linecap="round"/>
+    <g fill="url(#gd-pink)">
+      <circle cx="64" cy="92" r="28"/>
+      <circle cx="100" cy="76" r="34"/>
+      <circle cx="138" cy="96" r="26"/>
+      <circle cx="84" cy="116" r="20"/>
+      <circle cx="126" cy="118" r="18"/>
+    </g>
+    <g fill="#FFF3F8" opacity=".85">
+      <circle cx="90" cy="66" r="10"/>
+      <circle cx="120" cy="86" r="7"/>
+      <circle cx="64" cy="86" r="6"/>
+    </g>
+  </g>
+
+  <!-- حوض -->
+  <ellipse cx="512" cy="196" rx="70" ry="28" fill="#7FCCA1"/>
+  <ellipse cx="512" cy="192" rx="62" ry="23" fill="url(#gd-water)"/>
+  <ellipse cx="494" cy="186" rx="20" ry="6" fill="#EAF9FF" opacity=".8"/>
+  <g>
+    <ellipse cx="540" cy="190" rx="9" ry="4" fill="#8FDDB6"/>
+    <path d="M540 186 L540 184" stroke="#57B98D" stroke-width="1.4"/>
+    <circle cx="540" cy="182" r="4" fill="#FFB7D2"/>
+  </g>
+  <g>
+    <ellipse cx="484" cy="198" rx="8" ry="3.6" fill="#8FDDB6"/>
+    <circle cx="484" cy="194" r="3.4" fill="#FFD978"/>
+  </g>
+
+  <!-- گل‌های تزئینی لبه‌ها -->
+  <g opacity=".85">
+    <g transform="translate(160 186)">
+      <path d="M0 4 L0 16" stroke="#57B98D" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="0" cy="2" r="5" fill="#FFB7D2"/><circle cx="0" cy="2" r="2" fill="#FFF3B0"/>
+    </g>
+    <g transform="translate(188 194) scale(.85)">
+      <path d="M0 4 L0 15" stroke="#57B98D" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="0" cy="2" r="5" fill="#C9A8F5"/><circle cx="0" cy="2" r="2" fill="#FFF3B0"/>
+    </g>
+    <g transform="translate(430 196)">
+      <path d="M0 4 L0 15" stroke="#57B98D" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="0" cy="2" r="5" fill="#FFD978"/><circle cx="0" cy="2" r="2" fill="#FFF9E0"/>
+    </g>
+    <g transform="translate(458 188) scale(.9)">
+      <path d="M0 4 L0 15" stroke="#57B98D" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="0" cy="2" r="5" fill="#FFB7D2"/><circle cx="0" cy="2" r="2" fill="#FFF3B0"/>
+    </g>
+  </g>
+
+  <!-- پروانه -->
+  <g transform="translate(230 100)" opacity=".8">
+    <path d="M0 0 C-8 -8 -14 -2 -6 4 C-14 9 -6 13 0 5 C6 13 14 9 6 4 C14 -2 8 -8 0 0 Z" fill="#C9A8F5"/>
+  </g>
+  <g transform="translate(400 82) scale(.8)" opacity=".7">
+    <path d="M0 0 C-8 -8 -14 -2 -6 4 C-14 9 -6 13 0 5 C6 13 14 9 6 4 C14 -2 8 -8 0 0 Z" fill="#FFB7D2"/>
+  </g>
+
+  <!-- چمن‌های کوچک -->
+  <g stroke="#6FC79B" stroke-width="2" stroke-linecap="round" opacity=".55">
+    <path d="M240 214 L236 202"/><path d="M244 214 L246 200"/><path d="M248 214 L252 204"/>
+    <path d="M360 218 L356 206"/><path d="M364 218 L366 204"/><path d="M368 218 L372 208"/>
+  </g>
+</svg>

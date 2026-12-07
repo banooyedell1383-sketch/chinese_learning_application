@@ -1,0 +1,62 @@
+{% load fa %}
+<aside class="rail rail-left">
+  <section class="widget">
+    <h2 class="widget-bar"><span aria-hidden="true">🐼</span> پروفایل</h2>
+    <div class="widget-body profile">
+      <div class="avatar-bubble" aria-hidden="true">{{ portal_avatar }}</div>
+      <p class="profile-name">{{ portal_display_name }}</p>
+      <p class="profile-level">HSK {{ portal_level|fa }} · {{ portal_level_name }}</p>
+      <dl class="profile-stats">
+        <div>
+          <dt>زنجیره</dt>
+          <dd>{{ portal_stats.streak_days|fa }} روز</dd>
+        </div>
+        <div>
+          <dt>امتیاز</dt>
+          <dd>{{ portal_stats.points|fa }}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="widget">
+    <h2 class="widget-bar"><span aria-hidden="true">✿</span> میانبرها</h2>
+    <nav class="quick" aria-label="میانبرهای یادگیری">
+      <a href="{% url 'learning-center' %}">دوره‌های من</a>
+      <a href="{% url 'word-list' %}">دفتر واژه</a>
+      <a href="{% url 'word-list' %}?fav=1">واژه‌های ذخیره‌شده</a>
+      <a href="{% url 'quiz' %}">تمرین‌ها</a>
+      <a href="{% url 'my-learning' %}">تاریخچه یادگیری</a>
+      <a href="{% url 'profile' %}">پروفایل و تنظیمات</a>
+    </nav>
+  </section>
+
+  <section class="widget">
+    <h2 class="widget-bar"><span aria-hidden="true">★</span> هدف امروز</h2>
+    <div class="widget-body">
+      <p class="goal-line">
+        <span>واژه</span>
+        <strong>{{ portal_stats.today_count|fa }} / {{ portal_goal|fa }}</strong>
+      </p>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ portal_stats.goal_percent }}">
+        <i style="width: {{ portal_stats.goal_percent }}%"></i>
+      </div>
+      <p class="goal-line">
+        <span>واژه یادگرفته</span>
+        <strong>{{ portal_stats.learned|fa }}</strong>
+      </p>
+      <p class="goal-line">
+        <span>پیشرفت کل</span>
+        <strong>{{ portal_progress|fa }}٪</strong>
+      </p>
+      <div class="bar" aria-hidden="true">
+        <i style="width: {{ portal_progress }}%"></i>
+      </div>
+      {% if portal_stats.goal_remaining %}
+        <a class="text-link" href="{% url 'study' %}">{{ portal_stats.goal_remaining|fa }} واژه تا هدف امروز</a>
+      {% else %}
+        <p class="goal-done">هدف امروز کامل شد.</p>
+      {% endif %}
+    </div>
+  </section>
+</aside>

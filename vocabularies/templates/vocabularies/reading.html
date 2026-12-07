@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}خواندن | 中文学习乐园{% endblock %}
+
+{% block content %}
+  <header class="page-intro">
+    <div>
+      <p class="pixel">Reading</p>
+      <h1 class="zh" lang="zh">阅读练习</h1>
+      <p class="muted">اول خودت معنی را حدس بزن، بعد ترجمه را باز کن.</p>
+    </div>
+  </header>
+
+  <div class="stack">
+    {% for sentence in sentences %}
+      <article class="widget">
+        <h2 class="widget-bar">جمله {{ forloop.counter }}</h2>
+        <div class="widget-body">
+          <p class="grammar-zh zh" lang="zh">{{ sentence.chinese }}</p>
+          <p class="daily-py" dir="ltr">{{ sentence.pinyin }}</p>
+          <p class="muted">{{ sentence.gloss }}</p>
+          <button class="speak" type="button" data-speak="{{ sentence.chinese }}">پخش جمله</button>
+          <button class="btn btn--sm btn--ghost reveal-btn" type="button" aria-expanded="false" aria-controls="read-{{ forloop.counter }}" data-track="reading" data-track-ref="reading-{{ forloop.counter }}">نمایش ترجمه</button>
+          <p class="reveal" id="read-{{ forloop.counter }}" hidden>{{ sentence.fa }}</p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}

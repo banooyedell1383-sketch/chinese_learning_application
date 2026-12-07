@@ -1,0 +1,21 @@
+<nav class="nav" aria-label="بخش‌های یادگیری">
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-tabs">
+    منوی بخش‌ها
+  </button>
+  <div class="nav-tabs" id="nav-tabs">
+    {% for item in nav_items %}
+      <a class="tab{% if item.active %} is-active{% endif %}" href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>
+        <span class="tab-icon" aria-hidden="true">{{ item.icon }}</span>
+        <span class="tab-copy">
+          <span class="tab-zh zh" lang="zh">{{ item.label }}</span>
+          <span class="tab-fa">{{ item.fa }}</span>
+        </span>
+      </a>
+    {% endfor %}
+  </div>
+  <form class="nav-search" method="get" action="{% url 'word-list' %}" role="search">
+    <label class="sr-only" for="site-search">جستجوی واژه</label>
+    <input id="site-search" type="search" name="q" value="{{ portal_search }}" placeholder="جستجو: کاراکتر، پینین، معنی" autocomplete="off">
+    <button class="btn btn--sm" type="submit">جستجو</button>
+  </form>
+</nav>

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load fa %}
+{% load static %}
+
+{% block title %}تمرین{% if current_info %} HSK {{ current_level|fa }}{% endif %} | 中文学习乐园{% endblock %}
+
+{% block content %}
+  <header class="page-intro">
+    <div>
+      <p class="pixel">Flashcards</p>
+      <h1>تمرین فلش‌کارت</h1>
+      <p class="muted">
+        {% if current_info %}HSK {{ current_level|fa }} — {{ current_info.name }} · {% endif %}
+        {{ deck|length|fa }} کارت از {{ available|fa }} واژه
+        {% if fresh_shown %} · {{ fresh_shown|fa }} تازه{% endif %}
+      </p>
+    </div>
+  </header>
+
+  <nav class="pills" aria-label="انتخاب سطح HSK">
+    <a class="pill{% if not current_level %} is-active{% endif %}" href="{% url 'study' %}">همه</a>
+    {% for level in levels %}
+      <a class="pill{% if current_level == level.number %} is-active{% endif %}" href="{% url 'study' %}?level={{ level.number }}">HSK {{ level.number|fa }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if deck %}
+    <section class="study-stage" id="study" data-submit-url="{% url 'submit-review' %}" data-csrf="{{ csrf_token }}">
+      <div class="study-progress">
+        <span><span id="progress-now">۱</span> / {{ deck|length|fa }}</span>
+        <div class="study-bar"><i id="progress-fill"></i></div>
+        <span id="score" class="study-score">۰ ✓</span>
+      </div>
+
+      <div class="flip" id="flip" role="button" tabindex="0" aria-label="برگرداندن کارت برای دیدن معنی">
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <span class="chip" id="card-level">HSK ۱</span>
+            <span class="study-hanzi zh" id="card-hanzi" lang="zh"></span>
+            <span class="study-hint">برای دیدن پینین و معنی، کارت را لمس کن</span>
+          </div>
+          <div class="flip-face flip-back">
+            <span class="study-pinyin" id="card-pinyin" dir="ltr"></span>
+            <span class="study-translation" id="card-translation"></span>
+            <span class="study-english" id="card-english" dir="ltr"></span>
+            <span class="study-example zh" id="card-example" lang="zh"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="study-actions" id="actions">
+        <button class="speak" type="button" id="card-speak" data-speak="">پخش تلفظ</button>
+        <button class="fav" type="button" id="card-fav" data-favorite="" aria-pressed="false" aria-label="افزودن به علاقه‌مندی‌ها">♥</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="btn-no">نمی‌دانم</button>
+        <button class="btn btn--sm" type="button" id="btn-yes">می‌دانم</button>
+      </div>
+
+      <p class="study-tip">
+        <kbd>Space</kbd> برگرداندن · <kbd>1</kbd> نمی‌دانم · <kbd>2</kbd> می‌دانم
+      </p>
+
+      <div class="study-done" id="done" hidden>
+        <p class="done-emoji" aria-hidden="true">🎉</p>
+        <p class="done-title">این دور تمام شد</p>
+        <p class="done-stats" id="done-stats"></p>
+        <div class="row center">
+          <a class="btn btn--sm" href="{{ request.get_full_path }}">یک دور دیگر</a>
+          <a class="btn btn--sm btn--ghost" href="{% url 'home' %}">خانه</a>
+        </div>
+      </div>
+    </section>
+    {{ deck|json_script:"deck-data" }}
+  {% else %}
+    <div class="study-done">
+      <p class="done-title">برای این سطح واژه‌ای نیست.</p>
+      <div class="row center">
+        <a class="btn btn--sm" href="{% url 'study' %}">تمرین همه‌ی سطح‌ها</a>
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/flashcards.js' %}" defer></script>
+{% endblock %}

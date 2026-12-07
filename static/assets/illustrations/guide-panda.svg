@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 300" role="img" aria-label="پاندای راهنمای کاوشگر با کلاه حصیری و شال قرمز، نشسته روی ابر و در حال تکان دادن دست">
+  <!--
+    پاندای راهنما — ماسکوت اصلی دنیای ماجراجویی.
+    پس‌زمینه شفاف است تا روی نقشه و کارت‌ها آزادانه قرار بگیرد.
+    کلاه حصیری، شال قرمز، طومار و ابر پفکی، حس clay / soft-toy می‌دهند.
+  -->
+  <defs>
+    <radialGradient id="gp-body" cx=".38" cy=".3" r=".8">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".72" stop-color="#FFF7FF"/>
+      <stop offset="1" stop-color="#EADFF7"/>
+    </radialGradient>
+    <linearGradient id="gp-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5B4477"/>
+      <stop offset="1" stop-color="#2F2142"/>
+    </linearGradient>
+    <linearGradient id="gp-hat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE7B0"/>
+      <stop offset=".6" stop-color="#F4C97A"/>
+      <stop offset="1" stop-color="#DA9F4E"/>
+    </linearGradient>
+    <linearGradient id="gp-scarf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF9FB9"/>
+      <stop offset="1" stop-color="#D9557D"/>
+    </linearGradient>
+    <linearGradient id="gp-scroll" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF6"/>
+      <stop offset="1" stop-color="#F0DFC4"/>
+    </linearGradient>
+    <linearGradient id="gp-cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DDEBFF"/>
+    </linearGradient>
+    <radialGradient id="gp-cheek" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFB7D2" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#FFB7D2" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="gp-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#4A316B" flood-opacity=".24"/>
+    </filter>
+    <filter id="gp-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <!-- هاله و ابر -->
+  <ellipse cx="130" cy="272" rx="92" ry="16" fill="#7C5FB0" opacity=".18" filter="url(#gp-soft)"/>
+  <g filter="url(#gp-shadow)">
+    <ellipse cx="84" cy="258" rx="40" ry="24" fill="url(#gp-cloud)"/>
+    <ellipse cx="130" cy="266" rx="52" ry="28" fill="url(#gp-cloud)"/>
+    <ellipse cx="178" cy="258" rx="40" ry="24" fill="url(#gp-cloud)"/>
+    <ellipse cx="130" cy="251" rx="70" ry="22" fill="#FFFFFF" opacity=".9"/>
+    <path d="M60 264 C74 274 96 280 130 280 C166 280 190 273 202 262" fill="none" stroke="#C9DAF5" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  </g>
+
+  <!-- پاها (کرسی) -->
+  <g filter="url(#gp-shadow)">
+    <ellipse cx="94" cy="242" rx="24" ry="15" fill="url(#gp-dark)"/>
+    <ellipse cx="166" cy="242" rx="24" ry="15" fill="url(#gp-dark)"/>
+    <ellipse cx="92" cy="238" rx="11" ry="7" fill="#8A6FBE" opacity=".55"/>
+    <ellipse cx="168" cy="238" rx="11" ry="7" fill="#8A6FBE" opacity=".55"/>
+  </g>
+
+  <!-- بدن -->
+  <g filter="url(#gp-shadow)">
+    <ellipse cx="130" cy="196" rx="54" ry="62" fill="url(#gp-body)" stroke="#E4D3F5" stroke-width="2"/>
+    <ellipse cx="130" cy="205" rx="36" ry="43" fill="#FFFFFF" opacity=".75"/>
+    <!-- دست راست: طومار -->
+    <ellipse cx="84" cy="200" rx="17" ry="25" fill="url(#gp-dark)" transform="rotate(18 84 200)"/>
+    <!-- شال قرمز -->
+    <path d="M82 168 C96 180 164 180 178 168 C180 180 172 190 130 192 C88 190 80 180 82 168 Z" fill="url(#gp-scarf)" stroke="#C24A70" stroke-width="1.5"/>
+    <path d="M96 184 C98 200 94 214 86 224 C82 230 74 226 76 218 C82 206 84 196 82 186 Z" fill="url(#gp-scarf)" stroke="#C24A70" stroke-width="1.5"/>
+  </g>
+
+  <!-- طومار -->
+  <g filter="url(#gp-shadow)">
+    <rect x="92" y="208" width="74" height="34" rx="10" fill="url(#gp-scroll)" stroke="#D9B98C" stroke-width="2"/>
+    <rect x="84" y="204" width="12" height="42" rx="6" fill="#C98B6B"/>
+    <rect x="162" y="204" width="12" height="42" rx="6" fill="#C98B6B"/>
+    <circle cx="90" cy="204" r="4" fill="#E0A27F"/>
+    <circle cx="168" cy="204" r="4" fill="#E0A27F"/>
+    <g stroke="#C2A575" stroke-width="2" stroke-linecap="round" opacity=".8">
+      <path d="M104 219 L152 219"/>
+      <path d="M104 226 L142 226"/>
+      <path d="M104 233 L148 233"/>
+    </g>
+  </g>
+
+  <!-- دست چپ: سلام -->
+  <g filter="url(#gp-shadow)">
+    <ellipse cx="176" cy="176" rx="17" ry="27" fill="url(#gp-dark)" transform="rotate(-28 176 176)"/>
+    <ellipse cx="181" cy="150" rx="12" ry="14" fill="url(#gp-dark)" transform="rotate(-18 181 150)"/>
+    <g fill="#8A6FBE" opacity=".6">
+      <circle cx="177" cy="147" r="2.4"/>
+      <circle cx="183" cy="145" r="2.4"/>
+      <circle cx="187" cy="150" r="2.4"/>
+    </g>
+  </g>
+
+  <!-- سر -->
+  <g filter="url(#gp-shadow)">
+    <circle cx="86" cy="82" r="22" fill="url(#gp-dark)"/>
+    <circle cx="174" cy="82" r="22" fill="url(#gp-dark)"/>
+    <circle cx="86" cy="82" r="10" fill="#8A6FBE" opacity=".45"/>
+    <circle cx="174" cy="82" r="10" fill="#8A6FBE" opacity=".45"/>
+    <circle cx="130" cy="124" r="56" fill="url(#gp-body)" stroke="#E4D3F5" stroke-width="2"/>
+    <ellipse cx="103" cy="116" rx="14" ry="18" fill="url(#gp-dark)" transform="rotate(24 103 116)"/>
+    <ellipse cx="157" cy="116" rx="14" ry="18" fill="url(#gp-dark)" transform="rotate(-24 157 116)"/>
+    <ellipse cx="104" cy="115" rx="6" ry="8" fill="#FFFDFF"/>
+    <ellipse cx="156" cy="115" rx="6" ry="8" fill="#FFFDFF"/>
+    <circle cx="106" cy="114" r="2.8" fill="#2F2142"/>
+    <circle cx="154" cy="114" r="2.8" fill="#2F2142"/>
+    <circle cx="107" cy="112.8" r="1.1" fill="#fff"/>
+    <circle cx="155" cy="112.8" r="1.1" fill="#fff"/>
+    <ellipse cx="130" cy="134" rx="7" ry="5" fill="#2F2142"/>
+    <path d="M130 139 L130 144" stroke="#2F2142" stroke-width="2" stroke-linecap="round"/>
+    <path d="M120 148 C124 154 136 154 140 148" fill="none" stroke="#2F2142" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="86" cy="138" r="12" fill="url(#gp-cheek)"/>
+    <circle cx="174" cy="138" r="12" fill="url(#gp-cheek)"/>
+  </g>
+
+  <!-- کلاه حصیری -->
+  <g filter="url(#gp-shadow)">
+    <ellipse cx="130" cy="80" rx="70" ry="18" fill="url(#gp-hat)" stroke="#C99243" stroke-width="1.6"/>
+    <path d="M94 78 C96 40 112 22 130 22 C148 22 164 40 166 78 Z" fill="url(#gp-hat)" stroke="#C99243" stroke-width="1.8"/>
+    <path d="M98 66 C108 58 152 58 162 66 L164 76 C150 68 110 68 96 76 Z" fill="#D9557D"/>
+    <path d="M108 48 C116 40 144 40 152 48" fill="none" stroke="#FFF0C4" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <ellipse cx="130" cy="80" rx="70" ry="18" fill="none" stroke="#FFF0C4" stroke-width="2" opacity=".5"/>
+  </g>
+
+  <!-- علامت هیجان -->
+  <g fill="#FFC24D" stroke="#FFF7D1" stroke-width="1.2">
+    <path d="M56 108 L60 117 L69 118 L62 124 L64 133 L56 128 L48 133 L50 124 L43 118 L52 117 Z"/>
+    <path d="M206 96 L210 105 L219 106 L212 112 L214 121 L206 116 L198 121 L200 112 L193 106 L202 105 Z" opacity=".9"/>
+  </g>
+  <g fill="#FFB7D2" opacity=".9">
+    <circle cx="44" cy="146" r="3.2"/>
+    <circle cx="220" cy="138" r="2.6"/>
+  </g>
+</svg>

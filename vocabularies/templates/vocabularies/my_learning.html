@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load fa %}
+
+{% block title %}یادگیری من | 中文学习乐园{% endblock %}
+
+{% block content %}
+  <header class="page-intro">
+    <div>
+      <p class="pixel">My Learning</p>
+      <h1 class="zh" lang="zh">我的学习</h1>
+      <p class="muted">{{ stats.learned|fa }} واژه یادگرفته · {{ stats.reviewed|fa }} مرور · {{ stats.favorites|fa }} ذخیره</p>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="section-head">
+      <h2>تاریخچه مرور</h2>
+    </div>
+    {% if reviews %}
+      <ul class="history">
+        {% for review in reviews %}
+          <li>
+            <span class="zh" lang="zh">{{ review.word.hanzi }}</span>
+            <span dir="ltr">{{ review.word.pinyin }}</span>
+            <span>{{ review.word.translation }}</span>
+            <span class="chip">{% if review.is_known %}یادگرفته{% else %}در حال یادگیری{% endif %}</span>
+            <span class="muted">{{ review.last_reviewed|date:"Y/m/d"|fa }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">هنوز مروری ثبت نشده. از فلش‌کارت شروع کن.</p>
+      <a class="btn btn--sm" href="{% url 'study' %}">شروع تمرین</a>
+    {% endif %}
+  </section>
+
+  <section class="block">
+    <div class="section-head">
+      <h2>واژه‌های ذخیره‌شده</h2>
+    </div>
+    <div class="vgrid">
+      {% for word in favorites %}
+        {% include "partials/word_card.html" %}
+      {% empty %}
+        <p class="muted">هنوز واژه‌ای ذخیره نکرده‌ای. روی قلب کارت‌ها بزن.</p>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

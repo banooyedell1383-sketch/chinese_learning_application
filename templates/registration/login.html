@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ورود | 中文学习乐园{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+  <div class="auth-wrap">
+    <main class="card auth-card">
+    <div class="logo logo--center" aria-hidden="true">汉</div>
+    <h1 class="title title--center">خوش برگشتی 🐼</h1>
+    <p class="sub sub--center">برای ادامه‌ی یادگیری زبان چینی وارد شو</p>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="alert" role="alert">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>
+          <div>
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="field">
+        <input
+          type="text"
+          name="username"
+          id="username"
+          value="{{ form.username.value|default:'' }}"
+          placeholder="ایمیل یا نام کاربری"
+          aria-label="ایمیل یا نام کاربری"
+          autocomplete="username"
+          spellcheck="false"
+          required
+          autofocus
+        >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c1.2-3.6 4-5.4 7.2-5.4S18 16.4 19.2 20"/></svg>
+      </div>
+
+      <div class="field">
+        <input
+          type="password"
+          name="password"
+          id="password"
+          placeholder="رمز عبور"
+          aria-label="رمز عبور"
+          autocomplete="current-password"
+          required
+        >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+
+        <button type="button" class="peek" id="peek" data-peek data-target="password" aria-label="نمایش رمز عبور">
+          <svg class="eye-on" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.9 5.9A9.6 9.6 0 0 1 12 5.8c6 0 9.5 6.2 9.5 6.2a17 17 0 0 1-2.8 3.6"/><path d="M6.1 7.5A17.4 17.4 0 0 0 2.5 12S6 18.2 12 18.2a9.7 9.7 0 0 0 3.5-.65"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+        </button>
+      </div>
+
+      <p class="auth-help"><a class="link" href="{% url 'password_reset' %}">رمز عبور را فراموش کردی؟</a></p>
+
+      <button class="btn btn--submit" type="submit">ورود به اپ</button>
+    </form>
+
+    <p class="auth-alt">
+      حساب نداری؟ <a class="link" href="{% url 'signup' %}">ثبت‌نام کن</a>
+    </p>
+
+    <p class="quote" lang="zh">每天进步一点点</p>
+    <p class="quote-tr">هر روز یه قدم کوچیک جلو برو</p>
+    </main>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/password-toggle.js' %}" defer></script>
+{% endblock %}

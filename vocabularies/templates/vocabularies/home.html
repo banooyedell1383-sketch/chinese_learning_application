@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% load fa %}
+
+{% block title %}خانه | 中文学习乐园{% endblock %}
+
+{% block content %}
+  <div class="portal-grid">
+    {% include "partials/left.html" %}
+
+    <div class="portal-column">
+      <section class="welcome">
+        <svg class="mascot" viewBox="0 0 120 140" aria-hidden="true">
+          <circle cx="34" cy="28" r="14" fill="#49365F"/>
+          <circle cx="86" cy="28" r="14" fill="#49365F"/>
+          <circle cx="60" cy="62" r="36" fill="#FFF9FF" stroke="#C9A8F5" stroke-width="2"/>
+          <ellipse cx="46" cy="60" rx="7" ry="9" fill="#49365F"/>
+          <ellipse cx="74" cy="60" rx="7" ry="9" fill="#49365F"/>
+          <circle cx="48" cy="58" r="2" fill="#fff"/>
+          <circle cx="76" cy="58" r="2" fill="#fff"/>
+          <ellipse cx="60" cy="76" rx="5" ry="3.5" fill="#49365F"/>
+          <path d="M50 86 Q60 96 70 86" stroke="#49365F" stroke-width="2" fill="none"/>
+          <path d="M28 108 Q60 132 92 108" fill="#FFD5E8" stroke="#B995E8" stroke-width="2"/>
+          <circle cx="60" cy="118" r="4" fill="#C9A8F5"/>
+        </svg>
+        <div>
+          <p class="pixel">Welcome back</p>
+          <h1 class="zh" lang="zh">你好！欢迎回来！</h1>
+          <p>سلام {{ user.username }}، آماده‌ای مسیر یادگیری چینی را ادامه بدهی؟</p>
+          <p class="en-line" dir="ltr">Ready to continue your Chinese learning journey?</p>
+        </div>
+        <div class="date-chip">
+          <strong>{{ portal_today.day|fa }}</strong>
+          {{ portal_today.month }} {{ portal_today.year|fa }}
+          <span>{{ portal_today.weekday }}</span>
+        </div>
+      </section>
+
+      <section class="continue-card">
+        <div class="row-top">
+          <div>
+            <p class="pixel">Current course</p>
+            <h3>واژه‌های HSK {{ portal_level|fa }} · {{ portal_level_name }}</h3>
+            {% if lessons %}
+              <p class="lesson-meta">درس بعدی: {{ lessons.0.title }} · {{ lessons.0.difficulty }} · {{ lessons.0.duration }}</p>
+            {% else %}
+              <p class="lesson-meta">فلش‌کارت‌های واژه‌های تازه</p>
+            {% endif %}
+          </div>
+          <span class="badge badge--pink">★ ادامه بده</span>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+             aria-valuenow="{% if total %}{% widthratio stats.learned total 100 %}{% else %}0{% endif %}">
+          <i style="width: {% if total %}{% widthratio stats.learned total 100 %}{% else %}0{% endif %}%"></i>
+        </div>
+        <p class="tiny muted">{{ stats.learned|fa }} از {{ total|fa }} واژه این مسیر یاد گرفته شده.</p>
+        <a class="btn btn--sm" href="{% if lessons %}{{ lessons.0.url }}{% else %}{% url 'study' %}{% endif %}">ادامه یادگیری</a>
+      </section>
+
+      <section class="block">
+        <div class="section-head">
+          <h2 class="section-title">مسیرهای یادگیری</h2>
+          <a class="link" href="{% url 'learning-center' %}">مرکز یادگیری ←</a>
+        </div>
+        <div class="tile-grid">
+          {% for url_name, zh, fa_label, icon, color, desc in categories %}
+            <a class="tile tile--{{ color }}" href="{% url url_name %}">
+              <span class="tile-icon" aria-hidden="true">{{ icon }}</span>
+              <span class="tile-zh zh" lang="zh">{{ zh }}</span>
+              <span class="tile-fa">{{ fa_label }}</span>
+              <span class="tile-desc">{{ desc }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="daily-card">
+        <h2 class="sr-only">واژه امروز</h2>
+        {% if daily %}
+          <div class="daily-hanzi zh" lang="zh">{{ daily.hanzi }}</div>
+          <div>
+            <p class="daily-pinyin" dir="ltr">{{ daily.pinyin }}</p>
+            <p class="daily-mean">{{ daily.translation }}</p>
+            {% if daily.english %}<p class="daily-english" dir="ltr">{{ daily.english }}</p>{% endif %}
+            {% if daily.example %}<p class="daily-example zh" lang="zh">{{ daily.example }}</p>{% endif %}
+            <div class="daily-tools">
+              <button class="speak" type="button" data-speak="{{ daily.hanzi }}">🔊 پخش تلفظ</button>
+              <button
+                class="fav{% if daily.is_favorite %} is-on{% endif %}"
+                type="button"
+                data-favorite="{{ daily.id }}"
+                aria-pressed="{% if daily.is_favorite %}true{% else %}false{% endif %}"
+                aria-label="افزودن به علاقه‌مندی‌ها"
+              >♥ ذخیره</button>
+              <a class="btn btn--sm btn--ghost" href="{% url 'word-list' %}?q={{ daily.hanzi|urlencode }}">در دفتر واژه</a>
+            </div>
+          </div>
+        {% else %}
+          <p class="muted">هنوز واژه‌ای برای نمایش نیست.</p>
+        {% endif %}
+      </section>
+
+      <section class="block">
+        <div class="section-head">
+          <h2 class="section-title">درس‌های پیشنهادی</h2>
+          <a class="link" href="{% url 'study' %}">شروع تمرین ←</a>
+        </div>
+        <div class="list">
+          {% for lesson in lessons %}
+            <a class="lesson-row" href="{{ lesson.url }}">
+              <span class="thumb" aria-hidden="true">{{ lesson.icon }}</span>
+              <span class="lesson-main">
+                <span class="lesson-title">{{ lesson.title }}</span>
+                <span class="lesson-meta">{{ lesson.difficulty }} · {{ lesson.duration }}</span>
+              </span>
+              <span class="badge {% if lesson.done %}badge--mint{% else %}badge--blue{% endif %}">
+                {% if lesson.done %}شروع شده{% else %}جدید{% endif %}
+              </span>
+            </a>
+          {% empty %}
+            <p class="muted">درسی برای پیشنهاد نیست.</p>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    {% include "partials/right.html" %}
+  </div>
+{% endblock %}

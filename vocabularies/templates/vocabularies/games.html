@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}بازی‌های یادگیری | 中文学习乐园{% endblock %}
+
+{% block content %}
+  <header class="page-intro">
+    <div>
+      <p class="pixel">Games</p>
+      <h1 class="zh" lang="zh">学习游戏</h1>
+      <p class="muted">هر بازی یکی از تمرین‌های واقعی اپ است: آزمون، شنیدن، فلش‌کارت یا نوشتن.</p>
+    </div>
+  </header>
+  <div class="cat-grid">
+    {% for game in games %}
+      <a class="cat cat--{{ game.color }}" href="{{ game.url }}">
+        <span class="cat-icon" aria-hidden="true">{{ game.icon }}</span>
+        <span class="cat-zh zh" lang="zh">{{ game.zh }}</span>
+        <span class="cat-fa">{{ game.title }}</span>
+        <span class="cat-desc">{{ game.desc }}</span>
+      </a>
+    {% endfor %}
+  </div>
+{% endblock %}

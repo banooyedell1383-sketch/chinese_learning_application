@@ -1,0 +1,29 @@
+{% load static %}
+{% load fa %}
+<header class="hero">
+  <div class="hero-top">
+    <div class="hero-brand">
+      <span class="hero-seal zh" lang="zh" aria-hidden="true">福</span>
+      <div>
+        <p class="pixel">Kawaii Chinese Wonderland</p>
+        <h1 class="hero-title zh" lang="zh">中文学习乐园</h1>
+        <p class="hero-en" dir="ltr">Your Cute Chinese Learning Wonderland</p>
+      </div>
+    </div>
+    <div class="hero-user">
+      {% if user.is_authenticated %}
+        <span class="hero-hello">سلام، {{ user.username }}</span>
+        <span class="hero-points">{{ portal_stats.points|fa }} امتیاز</span>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="btn btn--sm btn--ghost" type="submit">خروج</button>
+        </form>
+      {% else %}
+        <a class="btn btn--sm" href="{% url 'login' %}">ورود</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="hero-sky">
+    <img src="{% static 'img/hero-scene.svg' %}" alt="آسمان پاستلی با فانوس، شکوفه گیلاس، ماه و خط افق شهر چینی">
+  </div>
+</header>

@@ -1,0 +1,189 @@
+{% load fa %}
+<section class="profile-card profile-card--intro">
+  <div class="profile-card-head">
+    <div>
+      <p class="pixel">My progress · 我的进度</p>
+      <h2>نقشه‌ی پیشرفت من</h2>
+    </div>
+    <span class="profile-card-chip profile-card-chip--mint">⭐ {{ player.xp|fa }} XP</span>
+  </div>
+  <div class="profile-card-body">
+    <div class="profile-level-banner">
+      <div class="profile-level-mark" aria-hidden="true">{{ player.level|fa }}</div>
+      <div class="profile-level-copy">
+        <span class="pixel">Player level</span>
+        <h3>سطح {{ player.level|fa }} · {{ player.name }}</h3>
+        <p>{{ player.into|fa }} از {{ player.step|fa }} XP این سطح را پر کرده‌ای؛ {{ player.to_next|fa }} XP تا سطح بعد.</p>
+        <div class="progress" role="progressbar" aria-label="پیشرفت تا سطح بعد"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ player.percent }}">
+          <i style="width: {{ player.percent }}%"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-stat-grid">
+      <div class="profile-stat-card">
+        <span aria-hidden="true">📖</span>
+        <strong>{{ metrics.learned|fa }}</strong>
+        <small>واژه‌ی یادگرفته</small>
+      </div>
+      <div class="profile-stat-card">
+        <span aria-hidden="true">🔁</span>
+        <strong>{{ metrics.reviewed|fa }}</strong>
+        <small>مرور ثبت‌شده</small>
+      </div>
+      <div class="profile-stat-card">
+        <span aria-hidden="true">🎯</span>
+        <strong>{{ metrics.correct|fa }}</strong>
+        <small>پاسخ درست</small>
+      </div>
+      <div class="profile-stat-card">
+        <span aria-hidden="true">🈶</span>
+        <strong>{{ metrics.seen_chars|fa }}</strong>
+        <small>کاراکتر دیده‌شده</small>
+      </div>
+      <div class="profile-stat-card">
+        <span aria-hidden="true">🧩</span>
+        <strong>{{ metrics.grammar_lessons|fa }}</strong>
+        <small>درس دستور</small>
+      </div>
+      <div class="profile-stat-card">
+        <span aria-hidden="true">💬</span>
+        <strong>{{ metrics.speaking_phrases|fa }}</strong>
+        <small>تمرین گفتار</small>
+      </div>
+      <div class="profile-stat-card">
+        <span aria-hidden="true">📜</span>
+        <strong>{{ metrics.reading_sentences|fa }}</strong>
+        <small>جمله‌ی خوانده‌شده</small>
+      </div>
+      <div class="profile-stat-card">
+        <span aria-hidden="true">🏅</span>
+        <strong>{{ metrics.quests_completed|fa }}</strong>
+        <small>مأموریت کامل‌شده</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="profile-split">
+  <section class="profile-card">
+    <div class="profile-card-head">
+      <div>
+        <p class="pixel">HSK journey</p>
+        <h2>مسیر HSK <span class="zh" lang="zh">HSK 之路</span></h2>
+      </div>
+      {% if target_level %}
+        <span class="profile-card-chip">🎯 {{ target_level.name }}</span>
+      {% endif %}
+    </div>
+    <div class="profile-card-body profile-journey-list">
+      {% for level in game.hsk_levels %}
+        <div class="profile-journey-row{% if level.number == profile.target_hsk %} is-target{% endif %}{% if level.percent %} is-started{% endif %}">
+          <span class="profile-journey-level">HSK {{ level.number|fa }}</span>
+          <div class="profile-journey-copy">
+            <div class="profile-journey-line">
+              <strong>{{ level.name }}</strong>
+              <span>{{ level.learned|fa }} / {{ level.total|fa }} واژه</span>
+            </div>
+            <div class="progress progress--thin" role="progressbar"
+                 aria-label="پیشرفت HSK {{ level.number }}"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ level.percent }}">
+              <i style="width: {{ level.percent }}%"></i>
+            </div>
+          </div>
+          <span class="profile-journey-percent">{{ level.percent|fa }}٪</span>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="profile-card">
+    <div class="profile-card-head">
+      <div>
+        <p class="pixel">Skill map</p>
+        <h2>مهارت‌های من <span class="zh" lang="zh">我的技能</span></h2>
+      </div>
+      <span class="profile-card-chip profile-card-chip--blue">🗺️ {{ game.regions|length|fa }} سرزمین</span>
+    </div>
+    <div class="profile-card-body profile-skill-list">
+      {% for region in game.regions %}
+        <div class="profile-skill-row">
+          <span class="profile-skill-icon" aria-hidden="true">{{ region.icon }}</span>
+          <div class="profile-skill-copy">
+            <div class="profile-journey-line">
+              <strong>{{ region.fa }}</strong>
+              <span>{{ region.state_fa }}</span>
+            </div>
+            <div class="progress progress--thin" role="progressbar"
+                 aria-label="{{ region.fa }}"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ region.percent }}">
+              <i style="width: {{ region.percent }}%"></i>
+            </div>
+          </div>
+          <strong class="profile-skill-percent">{{ region.percent|fa }}٪</strong>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<div class="profile-split">
+  <section class="profile-card">
+    <div class="profile-card-head">
+      <div>
+        <p class="pixel">Daily quests</p>
+        <h2>مأموریت‌های امروز <span class="zh" lang="zh">每日任务</span></h2>
+      </div>
+      <span class="profile-card-chip profile-card-chip--pink">{{ game.quests_done|fa }} / {{ game.quests|length|fa }}</span>
+    </div>
+    <div class="profile-card-body profile-quest-list">
+      {% for quest in game.quests %}
+        <div class="profile-quest{% if quest.done %} is-done{% endif %}">
+          <span class="profile-quest-icon" aria-hidden="true">{{ quest.icon }}</span>
+          <div>
+            <strong>{{ quest.title }}</strong>
+            <p>{{ quest.desc }}</p>
+            <div class="progress progress--thin" role="progressbar"
+                 aria-label="{{ quest.title }}"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ quest.percent }}">
+              <i style="width: {{ quest.percent }}%"></i>
+            </div>
+          </div>
+          <span class="profile-quest-meta">{% if quest.done %}✅{% else %}{{ quest.progress|fa }}/{{ quest.target|fa }}{% endif %}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="profile-card">
+    <div class="profile-card-head">
+      <div>
+        <p class="pixel">Learning garden</p>
+        <h2>باغ یادگیری <span class="zh" lang="zh">学习花园</span></h2>
+      </div>
+      <span class="profile-card-chip profile-card-chip--mint">🌸 {{ game.garden.flowers|fa }} گل</span>
+    </div>
+    <div class="profile-card-body">
+      {% if game.garden.empty %}
+        <div class="profile-empty">
+          <span aria-hidden="true">🌱</span>
+          <p>باغت هنوز خالی است. با اولین مرور، اولین جوانه را بکار.</p>
+          <a class="btn btn--sm" href="{% url 'study' %}">شروع تمرین</a>
+        </div>
+      {% else %}
+        <div class="profile-garden" aria-label="باغ یادگیری">
+          {% for item in game.garden.visible %}
+            <span class="profile-garden-item profile-garden-item--{{ item.type }}" aria-hidden="true">{{ item.icon }}</span>
+          {% endfor %}
+        </div>
+        <div class="profile-garden-legend">
+          <span>🌸 {{ game.garden.flowers|fa }} گل</span>
+          <span>🌱 {{ game.garden.sprouts|fa }} جوانه</span>
+          <span>⭐ {{ game.garden.stars|fa }} ستاره</span>
+          <span>🏮 {{ game.garden.lanterns|fa }} فانوس</span>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+</div>

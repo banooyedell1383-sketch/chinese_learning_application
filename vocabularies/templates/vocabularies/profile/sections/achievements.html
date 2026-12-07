@@ -1,0 +1,70 @@
+{% load fa %}
+<section class="profile-card profile-card--intro">
+  <div class="profile-card-head">
+    <div>
+      <p class="pixel">Achievements · 成就</p>
+      <h2>دستاوردهای من</h2>
+    </div>
+    <span class="profile-card-chip profile-card-chip--pink">🏅 {{ game.achievements|length|fa }} نشان</span>
+  </div>
+  <div class="profile-card-body">
+    <p class="profile-lead">
+      هر نشان از یک فعالیت واقعی به دست می‌آید؛ نه از دکمه‌ای که فقط ظاهرش تغییر کند.
+      نشان‌های روشن را گرفته‌ای و نشان‌های محو، هدف بعدی تو هستند.
+    </p>
+    <div class="profile-achievement-grid">
+      {% for achievement in game.achievements %}
+        <article class="profile-achievement{% if achievement.earned %} is-earned{% else %} is-locked{% endif %}">
+          <span class="profile-achievement-icon" aria-hidden="true">{{ achievement.icon }}</span>
+          <div class="profile-achievement-copy">
+            <div class="profile-achievement-title">
+              <h3>{{ achievement.title }}</h3>
+              <span class="profile-achievement-state">{% if achievement.earned %}دریافت شد{% else %}در راه{% endif %}</span>
+            </div>
+            <p>{{ achievement.desc }}</p>
+            <div class="progress progress--thin" role="progressbar"
+                 aria-label="{{ achievement.title }}"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ achievement.percent }}">
+              <i style="width: {{ achievement.percent }}%"></i>
+            </div>
+            <div class="profile-achievement-meta">
+              <span>{{ achievement.current|fa }} / {{ achievement.target|fa }}</span>
+              <span>{{ achievement.percent|fa }}٪</span>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="profile-card">
+  <div class="profile-card-head">
+    <div>
+      <p class="pixel">Collection</p>
+      <h2>گنجینه‌ی باغ <span class="zh" lang="zh">花园收藏</span></h2>
+    </div>
+    <span class="profile-card-chip profile-card-chip--mint">🌷 {{ game.garden.flowers|fa }} گل</span>
+  </div>
+  <div class="profile-card-body">
+    {% if game.garden.empty %}
+      <div class="profile-empty">
+        <span aria-hidden="true">🌱</span>
+        <p>هنوز چیزی در گنجینه نیست. اولین واژه را مرور کن تا اولین گل بروید.</p>
+        <a class="btn btn--sm" href="{% url 'study' %}">شروع یادگیری</a>
+      </div>
+    {% else %}
+      <div class="profile-garden profile-garden--large" aria-label="گنجینه‌ی باغ">
+        {% for item in game.garden.visible %}
+          <span class="profile-garden-item profile-garden-item--{{ item.type }}" aria-hidden="true">{{ item.icon }}</span>
+        {% endfor %}
+      </div>
+      <div class="profile-garden-legend">
+        <span>🌸 {{ game.garden.flowers|fa }} گل واژه</span>
+        <span>🌱 {{ game.garden.sprouts|fa }} جوانه‌ی مرور</span>
+        <span>⭐ {{ game.garden.stars|fa }} ستاره‌ی مأموریت</span>
+        <span>🏮 {{ game.garden.lanterns|fa }} فانوس زنجیره</span>
+      </div>
+    {% endif %}
+  </div>
+</section>

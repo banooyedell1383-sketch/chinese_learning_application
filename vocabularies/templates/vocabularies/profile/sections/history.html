@@ -1,0 +1,97 @@
+{% load fa %}
+<section class="profile-card profile-card--intro">
+  <div class="profile-card-head">
+    <div>
+      <p class="pixel">Learning history · 学习记录</p>
+      <h2>تاریخچه‌ی یادگیری من</h2>
+    </div>
+    <span class="profile-card-chip profile-card-chip--blue">🔁 {{ stats.reviewed|fa }} مرور</span>
+  </div>
+  <div class="profile-card-body">
+    <p class="profile-lead">
+      هر ردیف، یک قدم واقعی روی مسیر توست. آخرین مرورها و رویدادهای ثبت‌شده را اینجا ببین.
+    </p>
+
+    {% if reviews %}
+      <div class="profile-table-wrap">
+        <table class="profile-table">
+          <thead>
+            <tr>
+              <th scope="col">واژه</th>
+              <th scope="col">پینین</th>
+              <th scope="col">معنی</th>
+              <th scope="col">وضعیت</th>
+              <th scope="col">مرور</th>
+              <th scope="col">آخرین بار</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for review in reviews %}
+              <tr>
+                <td><span class="profile-word-zh zh" lang="zh">{{ review.word.hanzi }}</span></td>
+                <td><span dir="ltr">{{ review.word.pinyin }}</span></td>
+                <td>{{ review.word.translation }}</td>
+                <td>
+                  {% if review.is_known %}
+                    <span class="chip chip--mint">یادگرفته</span>
+                  {% else %}
+                    <span class="chip">در حال یادگیری</span>
+                  {% endif %}
+                </td>
+                <td>{{ review.times_seen|fa }} بار · {{ review.times_known|fa }} درست</td>
+                <td class="profile-table-date">{{ review.last_reviewed|date:"Y/m/d"|fa }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="profile-empty">
+        <span aria-hidden="true">📜</span>
+        <p>هنوز مروری ثبت نشده. با یک دسته فلش‌کارت شروع کن.</p>
+        <a class="btn btn--sm" href="{% url 'study' %}">شروع تمرین</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="profile-card">
+  <div class="profile-card-head">
+    <div>
+      <p class="pixel">Activity feed</p>
+      <h2>رویدادهای اخیر <span class="zh" lang="zh">最近活动</span></h2>
+    </div>
+    <span class="profile-card-chip">⏱ {{ events|length|fa }} رویداد</span>
+  </div>
+  <div class="profile-card-body">
+    {% if events %}
+      <ol class="profile-timeline">
+        {% for event in events %}
+          <li class="profile-timeline-item">
+            <span class="profile-timeline-dot" aria-hidden="true"></span>
+            <div class="profile-timeline-copy">
+              <strong>{{ event.get_kind_display }}</strong>
+              <span>
+                {% if event.word %}
+                  <span class="zh" lang="zh">{{ event.word.hanzi }}</span>
+                  · {{ event.word.translation }}
+                {% elif event.ref %}
+                  {{ event.ref }}
+                {% else %}
+                  فعالیت یادگیری
+                {% endif %}
+              </span>
+            </div>
+            <time datetime="{{ event.created_at|date:'c' }}">{{ event.created_at|date:"Y/m/d H:i"|fa }}</time>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <div class="profile-empty profile-empty--compact">
+        <span aria-hidden="true">🌙</span>
+        <p>هنوز رویدادی ثبت نشده. اولین تمرین امروزت را انجام بده.</p>
+        <a class="btn btn--sm btn--ghost" href="{% url 'learning-center' %}">مرکز یادگیری</a>
+      </div>
+    {% endif %}
+  </div>
+</section>

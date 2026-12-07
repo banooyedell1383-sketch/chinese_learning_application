@@ -1,0 +1,19 @@
+{% load fa %}
+<article class="vcard">
+  <div class="vcard-top">
+    <span class="chip">HSK {{ word.hsk_level|fa }}</span>
+    <button
+      class="fav{% if word.is_favorite %} is-on{% endif %}"
+      type="button"
+      data-favorite="{{ word.id }}"
+      aria-pressed="{% if word.is_favorite %}true{% else %}false{% endif %}"
+      aria-label="{% if word.is_favorite %}حذف از علاقه‌مندی‌ها{% else %}افزودن به علاقه‌مندی‌ها{% endif %}"
+    >♥</button>
+  </div>
+  <p class="vcard-hanzi zh" lang="zh">{{ word.hanzi }}</p>
+  <p class="vcard-py" dir="ltr">{{ word.pinyin }}</p>
+  <p class="vcard-fa">{{ word.translation }}</p>
+  {% if word.english %}<p class="vcard-en" dir="ltr">{{ word.english }}</p>{% endif %}
+  {% if word.example %}<p class="vcard-ex zh" lang="zh">{{ word.example }}</p>{% endif %}
+  <button class="speak" type="button" data-speak="{{ word.hanzi }}">پخش تلفظ</button>
+</article>

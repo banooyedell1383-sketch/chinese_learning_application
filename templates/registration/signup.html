@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ثبت‌نام | 中文学习乐园{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+  <div class="auth-wrap">
+    <main class="card auth-card">
+    <div class="logo logo--center" aria-hidden="true">汉</div>
+    <h1 class="title title--center">یه حساب بساز 🐼</h1>
+    <p class="sub sub--center">با ثبت‌نام، پیشرفت تمرین‌هات ذخیره می‌شه</p>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="alert" role="alert">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>
+          <div>
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="field {% if form.username.errors %}has-error{% endif %}">
+        <input
+          type="text"
+          name="username"
+          id="username"
+          value="{{ form.username.value|default:'' }}"
+          placeholder="نام کاربری"
+          aria-label="نام کاربری"
+          autocomplete="username"
+          spellcheck="false"
+          maxlength="150"
+          required
+          autofocus
+          {% if form.username.errors %}aria-invalid="true" aria-describedby="username-error"{% endif %}
+        >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c1.2-3.6 4-5.4 7.2-5.4S18 16.4 19.2 20"/></svg>
+      </div>
+      {% for error in form.username.errors %}
+        <p class="field-error" id="username-error" role="alert">{{ error }}</p>
+      {% endfor %}
+
+      <div class="field {% if form.email.errors %}has-error{% endif %}">
+        <input
+          type="email"
+          name="email"
+          id="email"
+          value="{{ form.email.value|default:'' }}"
+          placeholder="ایمیل"
+          aria-label="ایمیل"
+          autocomplete="email"
+          spellcheck="false"
+          required
+          {% if form.email.errors %}aria-invalid="true" aria-describedby="email-error"{% endif %}
+        >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 7 7.5 5.5L19.5 7"/></svg>
+      </div>
+      {% for error in form.email.errors %}
+        <p class="field-error" id="email-error" role="alert">{{ error }}</p>
+      {% endfor %}
+
+      <div class="field {% if form.password1.errors %}has-error{% endif %}">
+        <input
+          type="password"
+          name="password1"
+          id="password1"
+          placeholder="رمز عبور"
+          aria-label="رمز عبور"
+          autocomplete="new-password"
+          required
+          {% if form.password1.errors %}aria-invalid="true" aria-describedby="password1-error"{% endif %}
+        >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+
+        <button type="button" class="peek" data-peek data-target="password1" aria-label="نمایش رمز عبور">
+          <svg class="eye-on" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.9 5.9A9.6 9.6 0 0 1 12 5.8c6 0 9.5 6.2 9.5 6.2a17 17 0 0 1-2.8 3.6"/><path d="M6.1 7.5A17.4 17.4 0 0 0 2.5 12S6 18.2 12 18.2a9.7 9.7 0 0 0 3.5-.65"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+        </button>
+      </div>
+      {% for error in form.password1.errors %}
+        <p class="field-error" id="password1-error" role="alert">{{ error }}</p>
+      {% endfor %}
+      <p class="field-hint">حداقل ۸ کاراکتر و نه کاملاً عددی.</p>
+
+      <div class="field {% if form.password2.errors %}has-error{% endif %}">
+        <input
+          type="password"
+          name="password2"
+          id="password2"
+          placeholder="تکرار رمز عبور"
+          aria-label="تکرار رمز عبور"
+          autocomplete="new-password"
+          required
+          {% if form.password2.errors %}aria-invalid="true" aria-describedby="password2-error"{% endif %}
+        >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+
+        <button type="button" class="peek" data-peek data-target="password2" aria-label="نمایش رمز عبور">
+          <svg class="eye-on" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="eye-off" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.9 5.9A9.6 9.6 0 0 1 12 5.8c6 0 9.5 6.2 9.5 6.2a17 17 0 0 1-2.8 3.6"/><path d="M6.1 7.5A17.4 17.4 0 0 0 2.5 12S6 18.2 12 18.2a9.7 9.7 0 0 0 3.5-.65"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+        </button>
+      </div>
+      {% for error in form.password2.errors %}
+        <p class="field-error" id="password2-error" role="alert">{{ error }}</p>
+      {% endfor %}
+
+      <button class="btn btn--submit" type="submit">ساخت حساب</button>
+    </form>
+
+    <p class="auth-alt">
+      حساب داری؟ <a class="link" href="{% url 'login' %}">وارد شو</a>
+    </p>
+
+    <p class="quote" lang="zh">千里之行，始于足下</p>
+    <p class="quote-tr">سفر هزار کیلومتری با یک قدم شروع می‌شه</p>
+    </main>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/password-toggle.js' %}" defer></script>
+{% endblock %}

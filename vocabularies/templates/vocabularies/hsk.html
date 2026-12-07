@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load fa %}
+
+{% block title %}آمادگی HSK | 中文学习乐园{% endblock %}
+
+{% block content %}
+  <header class="page-intro">
+    <div>
+      <p class="pixel">HSK</p>
+      <h1>آمادگی HSK</h1>
+      <p class="muted">{{ total|fa }} واژه در شش سطح. پیشرفت هر سطح از واژه‌هایی است که واقعاً یاد گرفته‌ای.</p>
+    </div>
+  </header>
+
+  <div class="hsk-grid">
+    {% for level in levels %}
+      <article class="widget hsk-card hsk-{{ level.number }}">
+        <h2 class="widget-bar">HSK {{ level.number|fa }}</h2>
+        <div class="widget-body">
+          <p class="hsk-name">{{ level.name }}</p>
+          <p class="muted">{{ level.desc }}</p>
+          <p>{{ level.learned|fa }} از {{ level.count|fa }} واژه</p>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ level.progress }}">
+            <i style="width: {{ level.progress }}%"></i>
+          </div>
+          <div class="row">
+            <a class="btn btn--sm" href="{% url 'word-list' %}?level={{ level.number }}">واژه‌ها</a>
+            <a class="btn btn--sm btn--ghost" href="{% url 'study' %}?level={{ level.number }}">تمرین</a>
+            <a class="btn btn--sm btn--ghost" href="{% url 'quiz' %}?level={{ level.number }}">آزمون</a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}

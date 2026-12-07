@@ -1,0 +1,92 @@
+{% load fa %}
+<section class="profile-card profile-card--intro">
+  <div class="profile-card-head">
+    <div>
+      <p class="pixel">Account settings · 账户设置</p>
+      <h2>تنظیمات حساب</h2>
+    </div>
+    <span class="profile-card-chip profile-card-chip--blue">🔐 امنیت حساب</span>
+  </div>
+  <div class="profile-card-body">
+    <div class="profile-settings-grid">
+      <div class="profile-settings-panel">
+        <span class="profile-settings-icon" aria-hidden="true">🪪</span>
+        <h3>هویت حساب</h3>
+        <dl class="profile-meta-list">
+          <div><dt>نام کاربری</dt><dd dir="ltr">@{{ user.username }}</dd></div>
+          <div><dt>ایمیل</dt><dd dir="ltr">{{ user.email|default:"—" }}</dd></div>
+          <div><dt>تاریخ عضویت</dt><dd>{{ user.date_joined|date:"Y/m/d"|fa }}</dd></div>
+          <div><dt>آخرین ورود</dt><dd>{% if user.last_login %}{{ user.last_login|date:"Y/m/d H:i"|fa }}{% else %}اولین ورود{% endif %}</dd></div>
+        </dl>
+      </div>
+
+      <div class="profile-settings-panel">
+        <span class="profile-settings-icon" aria-hidden="true">🔑</span>
+        <h3>رمز عبور و امنیت</h3>
+        <p>رمز عبورت را همین‌جا عوض کن. اگر آن را فراموش کردی، از مسیر بازیابی ایمیل استفاده کن.</p>
+        <div class="profile-settings-actions">
+          <a class="btn btn--sm" href="{% url 'password_change' %}">تغییر رمز عبور</a>
+          <a class="btn btn--sm btn--ghost" href="{% url 'password_reset' %}">فراموشی رمز</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<form class="profile-edit-form" method="post" novalidate>
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+    <div class="alert" role="alert">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>
+      <div>{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+    </div>
+  {% endif %}
+
+  <section class="profile-card">
+    <div class="profile-card-head">
+      <div>
+        <p class="pixel">Account details</p>
+        <h2>اطلاعات ورود <span class="zh" lang="zh">登录信息</span></h2>
+      </div>
+      <span class="profile-card-chip profile-card-chip--pink">✏️ قابل ویرایش</span>
+    </div>
+    <div class="profile-card-body">
+      <div class="profile-account-grid">
+        <div class="field {% if form.username.errors %}has-error{% endif %}">
+          <label for="{{ form.username.id_for_label }}">نام کاربری</label>
+          {{ form.username }}
+          {% for error in form.username.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+          <p class="field-hint">با این نام یا ایمیل می‌توانی وارد شوی.</p>
+        </div>
+        <div class="field {% if form.email.errors %}has-error{% endif %}">
+          <label for="{{ form.email.id_for_label }}">ایمیل</label>
+          {{ form.email }}
+          {% for error in form.email.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+          <p class="field-hint">برای ورود و بازیابی رمز استفاده می‌شود.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="profile-form-actions">
+    <button class="btn" type="submit">ذخیره‌ی تنظیمات</button>
+    <a class="btn btn--sm btn--ghost" href="{% url 'profile' %}">بازگشت به پروفایل</a>
+  </div>
+</form>
+
+<section class="profile-card">
+  <div class="profile-card-head">
+    <div>
+      <p class="pixel">Session</p>
+      <h2>خروج از حساب</h2>
+    </div>
+  </div>
+  <div class="profile-card-body profile-session-row">
+    <p>اگر روی دستگاه مشترک هستی، قبل از رفتن از حساب خارج شو.</p>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button class="btn btn--sm btn--ghost" type="submit">خروج از حساب</button>
+    </form>
+  </div>
+</section>

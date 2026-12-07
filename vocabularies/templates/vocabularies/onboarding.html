@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static fa %}
+
+{% block title %}خوش آمدی | 中文学习乐园{% endblock %}
+{% block body_class %}page-onboard{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/account.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="onboard-shell">
+    <header class="onboard-head">
+      <div class="logo" aria-hidden="true">汉</div>
+      <h1>مسیرت را بسازیم 🐼</h1>
+      <p>پنج سؤال کوتاه تا برنامه‌ی چینی‌ات شبیه خودت شود.</p>
+    </header>
+
+    <div class="onboard-meter">
+      <div class="onboard-meter-row">
+        <span>پیشرفت آنبوردینگ</span>
+        <span>گام <span id="onboard-step-num">۱</span> از {{ steps|length|fa }}</span>
+      </div>
+      <div class="progress" id="onboard-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+        <i style="width: 20%"></i>
+      </div>
+    </div>
+
+    <main class="card onboard-card">
+      <form method="post" class="onboard-form" id="onboarding-form" data-onboarding>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <div class="alert" role="alert">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>
+            <div>{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+          </div>
+        {% endif %}
+
+        {% for step in steps %}
+          <section class="onboard-step{% if forloop.first %} is-active{% endif %}" data-field="{{ step.name }}" aria-labelledby="onboard-title-{{ step.name }}">
+            <h2 id="onboard-title-{{ step.name }}">{{ step.title }}</h2>
+            <p class="step-sub">{{ step.subtitle }}</p>
+
+            <div class="choice-grid" role="radiogroup" aria-labelledby="onboard-title-{{ step.name }}">
+              {% for radio in step.field %}
+                <label class="choice-card" for="{{ radio.id_for_label }}">
+                  {{ radio.tag }}
+                  <span class="choice-dot" aria-hidden="true"></span>
+                  <span>{{ radio.choice_label }}</span>
+                </label>
+              {% endfor %}
+            </div>
+
+            {% for error in step.field.errors %}
+              <p class="field-error" role="alert">{{ error }}</p>
+            {% endfor %}
+            <p class="field-error" data-step-error hidden>یک گزینه انتخاب کن تا برویم مرحله‌ی بعد.</p>
+          </section>
+        {% endfor %}
+
+        <div class="onboard-nav">
+          <button class="btn btn--sm btn--ghost" type="button" id="onboard-back" hidden>مرحله‌ی قبل</button>
+          <button class="btn btn--sm" type="button" id="onboard-next" hidden>مرحله‌ی بعد</button>
+          <button class="btn" type="submit" id="onboard-finish">شروع یادگیری 🚀</button>
+          <button class="btn btn--sm btn--ghost onboard-skip" type="submit" name="skip" value="1" formnovalidate>فعلاً رد کن</button>
+        </div>
+        <p class="onboard-count" id="onboard-text" aria-live="polite">می‌توانی بعداً همه را از پروفایل عوض کنی.</p>
+      </form>
+    </main>
+  </div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/onboarding.js' %}" defer></script>
+{% endblock %}

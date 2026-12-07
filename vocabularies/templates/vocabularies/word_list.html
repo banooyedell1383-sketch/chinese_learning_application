@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load fa %}
+
+{% block title %}
+  {% if current_info %}HSK {{ current_level|fa }} — {{ current_info.name }}{% else %}واژه‌ها{% endif %} | 中文学习乐园
+{% endblock %}
+
+{% block content %}
+  <header class="page-intro">
+    <div>
+      <p class="pixel">Vocabulary</p>
+      <h1>
+        {% if current_info %}HSK {{ current_level|fa }} — {{ current_info.name }}{% else %}词汇 · دفتر واژه{% endif %}
+      </h1>
+      <p class="muted">
+        {% if current_info %}{{ current_info.desc }} · {% endif %}
+        {{ words|length|fa }} واژه
+        {% if favorites_only %}· فقط ذخیره‌شده‌ها{% endif %}
+      </p>
+    </div>
+    <a class="btn btn--sm" href="{% url 'study' %}{% if current_level %}?level={{ current_level }}{% endif %}">تمرین همین فهرست</a>
+  </header>
+
+  <form class="filter-search" method="get" action="{% url 'word-list' %}" role="search">
+    {% if current_level %}<input type="hidden" name="level" value="{{ current_level }}">{% endif %}
+    {% if favorites_only %}<input type="hidden" name="fav" value="1">{% endif %}
+    <label class="sr-only" for="word-q">جستجو در واژه‌ها</label>
+    <input id="word-q" type="search" name="q" value="{{ query }}" placeholder="کاراکتر، پینین، فارسی یا انگلیسی">
+    <button class="btn btn--sm" type="submit">جستجو</button>
+  </form>
+
+  <nav class="pills" aria-label="فیلتر سطح و علاقه‌مندی">
+    <a class="pill{% if not current_level and not favorites_only %} is-active{% endif %}" href="{% url 'word-list' %}">همه <span>{{ total|fa }}</span></a>
+    {% for level in levels %}
+      <a class="pill{% if current_level == level.number and not favorites_only %} is-active{% endif %}" href="{% url 'word-list' %}?level={{ level.number }}">
+        HSK {{ level.number|fa }} <span>{{ level.count|fa }}</span>
+      </a>
+    {% endfor %}
+    <a class="pill{% if favorites_only %} is-active{% endif %}" href="{% url 'word-list' %}?fav=1{% if current_level %}&level={{ current_level }}{% endif %}{% if query %}&q={{ query|urlencode }}{% endif %}">ذخیره‌ها <span>{{ stats.favorites|fa }}</span></a>
+  </nav>
+
+  <div class="vgrid">
+    {% for word in words %}
+      {% include "partials/word_card.html" %}
+    {% empty %}
+      <p class="muted">واژه‌ای با این فیلتر پیدا نشد.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

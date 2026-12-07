@@ -1,0 +1,558 @@
+{% extends "base.html" %}
+{% load static fa %}
+
+{% block title %}دنیای ماجراجویی چینی | 中文学习乐园{% endblock %}
+
+{% block body_class %}page-learn{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/learn.css' %}">
+{% endblock %}
+
+{% block content %}
+  <main class="learn-page" id="learn-top">
+    {{ awarded_quests|json_script:"learn-award-data" }}
+
+    {% comment %}
+      نوار بازی (HUD) مخصوص همین صفحه است؛ هدر سراسری سایت دست‌نخورده می‌ماند.
+      پروفایل، سطح، XP، سکه، الماس و میان‌برهای اصلی در یک نوار فشرده چیده شده‌اند.
+    {% endcomment %}
+    <section class="learn-hud" aria-label="نوار وضعیت ماجراجو">
+      <a class="hud-profile" href="{% url 'profile' %}" title="پروفایل و تنظیمات">
+        <span class="hud-avatar">
+          {% if portal_profile.avatar_image %}
+            <img src="{{ portal_profile.avatar_image.url }}" alt="" width="56" height="56">
+          {% else %}
+            <span aria-hidden="true">{{ portal_avatar }}</span>
+          {% endif %}
+          <svg class="hud-crown" aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#crown"></use></svg>
+        </span>
+        <span class="hud-ident">
+          <span class="hud-name">{{ portal_display_name }}</span>
+          <span class="hud-level">
+            <svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#star"></use></svg>
+            سطح {{ player.level|fa }} · {{ player.name }}
+          </span>
+          <span class="hud-xp" role="progressbar" aria-label="پیشرفت تا سطح بعد"
+                aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ player.percent }}">
+            <i style="width: {{ player.percent }}%"></i>
+          </span>
+        </span>
+      </a>
+
+      <div class="hud-wallet" aria-label="کیف پول بازی">
+        <a class="hud-pill hud-pill--coin" href="{% url 'study' %}" title="با تمرین، سکه بیشتر بگیر">
+          <svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#coin"></use></svg>
+          <b>{{ stats.points|fa }}</b>
+          <span class="hud-plus" aria-hidden="true">+</span>
+        </a>
+        <a class="hud-pill hud-pill--gem" href="#quests" title="با تکمیل مأموریت، الماس بگیر">
+          <svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#gem"></use></svg>
+          <b>{{ garden.stars|fa }}</b>
+          <span class="hud-plus" aria-hidden="true">+</span>
+        </a>
+      </div>
+
+      <div class="hud-logo" aria-label="中文学习 — دنیای ماجراجویی">
+        <span class="hud-logo-zh zh" lang="zh">中文学习</span>
+        <span class="hud-logo-fa">دنیای ماجراجویی</span>
+      </div>
+
+      <nav class="hud-actions" aria-label="میان‌برهای بازی">
+        <a href="#achievements" title="دستاوردها">
+          <span class="hud-action-ico"><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#trophy"></use></svg></span>
+          <span>دستاورد</span>
+        </a>
+        <a href="{% url 'my-learning' %}" title="گزارش‌ها">
+          <span class="hud-action-ico"><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#chart"></use></svg></span>
+          <span>گزارش</span>
+        </a>
+        <a href="{% url 'profile' %}" title="تنظیمات">
+          <span class="hud-action-ico"><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#gear"></use></svg></span>
+          <span>تنظیمات</span>
+        </a>
+        <a href="#quests" title="اعلان‌ها و مأموریت‌ها">
+          <span class="hud-action-ico"><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#bell"></use></svg></span>
+          <span>اعلان</span>
+        </a>
+        <a href="{% url 'home' %}" title="خانه">
+          <span class="hud-action-ico"><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#home"></use></svg></span>
+          <span>خانه</span>
+        </a>
+      </nav>
+    </section>
+
+    {% comment %} نوار خوش‌آمد و خلاصه‌ی پیشرفت امروز {% endcomment %}
+    <section class="learn-banner" aria-labelledby="learn-world-title">
+      <div class="banner-ornament" aria-hidden="true">
+        <svg viewBox="0 0 120 80" focusable="false">
+          <path d="M10 70 C18 44 36 28 58 22" fill="none" stroke="#C9A8F5" stroke-width="3" stroke-linecap="round"/>
+          <g fill="#FFB7D2">
+            <circle cx="58" cy="22" r="9"/><circle cx="42" cy="30" r="7"/><circle cx="72" cy="30" r="6"/>
+          </g>
+          <circle cx="58" cy="22" r="3.4" fill="#FFF3B0"/>
+        </svg>
+      </div>
+      <div class="banner-copy">
+        <p class="pixel">Chinese Learning Adventure</p>
+        <h1 id="learn-world-title">دنیای ماجراجویی یادگیری چینی <span class="zh" lang="zh">中文冒险世界</span></h1>
+        <p>شش سرزمین، یک پاندای راهنما و نقشه‌ای که از تمرین‌های واقعی تو زنده می‌شود. هر قدم، یک ماجراجویی تازه است.</p>
+        <div class="banner-chips">
+          <span class="banner-chip banner-chip--flame">
+            <svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#flame"></use></svg>
+            {{ stats.streak_days|fa }} روز پیوسته
+          </span>
+          <span class="banner-chip banner-chip--mint">
+            <svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#sprout"></use></svg>
+            {{ stats.learned|fa }} واژه یادگرفته
+          </span>
+          <span class="banner-chip banner-chip--pink">
+            <svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#target"></use></svg>
+            {{ quests_done|fa }} از {{ quests|length|fa }} مأموریت امروز
+          </span>
+        </div>
+      </div>
+      <div class="banner-daily">
+        <span class="banner-daily-label">هدف امروز</span>
+        <span class="banner-daily-value">{{ quests_done|fa }}<small>/{{ quests|length|fa }}</small></span>
+        {% comment %}
+          حلقه‌ی پیشرفت با widthratio ساخته می‌شود تا درصد واقعی بدون محاسبه در ویو
+          و بدون جاوااسکریپت در دسترس باشد؛ CSS با conic-gradient آن را می‌کشد.
+        {% endcomment %}
+        <span class="banner-daily-ring" aria-hidden="true"
+              style="--ring: {% widthratio quests_done quests|length 100 %}"></span>
+      </div>
+    </section>
+
+    {% comment %}
+      نقشه‌ی اصلی: شش جزیره‌ی شناور با کارت‌های واقعی و لینک‌های واقعی.
+      مسیر نقطه‌چین فقط تزئینی است؛ همه‌ی کارت‌ها لینک یا حالت قفل واقعی دارند.
+    {% endcomment %}
+    <section class="map-section" aria-labelledby="map-title">
+      <div class="map-head">
+        <div class="map-guide">
+          <img src="{% static 'assets/illustrations/guide-panda.svg' %}" alt=""
+               width="260" height="300" loading="lazy" decoding="async">
+          <p class="guide-bubble">
+            <span class="guide-name">پاندای راهنما</span>
+            {% if continue_info.has_history %}
+              آخرین ماجراجویی‌ات «{{ continue_info.lesson }}» بود؛ از {{ continue_info.region }} ادامه بده!
+            {% else %}
+              سلام! از باغ واژه‌ها شروع کن تا اولین گل باغت شکوفه بدهد.
+            {% endif %}
+          </p>
+        </div>
+
+        <div class="map-head-copy">
+          <h2 id="map-title">نقشه‌ی دنیای ماجراجویی <span class="sec-zh" lang="zh">冒险地图</span></h2>
+          <p>روی هر جزیره بزن یا با Tab و کلیدهای جهت‌دار حرکت کن. پیشرفت هر منطقه از تمرین‌های واقعی تو ساخته می‌شود.</p>
+          <div class="map-legend" aria-label="راهنمای وضعیت مناطق">
+            <span><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#sparkle"></use></svg> آماده‌ی شروع</span>
+            <span><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#sprout"></use></svg> در حال یادگیری</span>
+            <span><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#check"></use></svg> تکمیل شده</span>
+            <span><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#lock"></use></svg> قفل</span>
+          </div>
+        </div>
+
+        <a class="map-compass" href="#learn-top" title="بازگشت به بالای نقشه" aria-label="بازگشت به بالای نقشه">
+          <svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#compass"></use></svg>
+          <span>بالای نقشه</span>
+        </a>
+      </div>
+
+      <div class="adventure-map" id="learn-map" aria-label="نقشه‌ی تعاملی شش سرزمین یادگیری چینی">
+        {% comment %} آسمان، ابرها، خورشید، سنگ‌های شناور و مسیر نقطه‌چین {% endcomment %}
+        <svg class="map-scene" viewBox="0 0 1000 720" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="map-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#B9DCFF"/>
+              <stop offset=".45" stop-color="#DCEBFF"/>
+              <stop offset=".78" stop-color="#F4E9FF"/>
+              <stop offset="1" stop-color="#FFF1F8"/>
+            </linearGradient>
+            <radialGradient id="map-sun" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#FFF8D6" stop-opacity=".98"/>
+              <stop offset=".6" stop-color="#FFF0C0" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#FFF0C0" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="map-cloud" cx=".5" cy=".45" r=".6">
+              <stop offset="0" stop-color="#FFFFFF"/>
+              <stop offset="1" stop-color="#EAF3FF"/>
+            </radialGradient>
+          </defs>
+
+          <rect width="1000" height="720" fill="url(#map-sky)"/>
+
+          <!-- خورشید و هاله -->
+          <circle cx="500" cy="84" r="130" fill="url(#map-sun)"/>
+          <circle cx="500" cy="84" r="44" fill="#FFF8DC" opacity=".9"/>
+
+          <!-- ابرهای لایه‌ای -->
+          <g fill="url(#map-cloud)" opacity=".92">
+            <ellipse cx="150" cy="120" rx="92" ry="30"/>
+            <ellipse cx="208" cy="104" rx="58" ry="24"/>
+            <ellipse cx="92" cy="110" rx="44" ry="20"/>
+            <ellipse cx="820" cy="150" rx="96" ry="30"/>
+            <ellipse cx="880" cy="134" rx="56" ry="22"/>
+            <ellipse cx="760" cy="140" rx="42" ry="18"/>
+            <ellipse cx="500" cy="620" rx="150" ry="44"/>
+            <ellipse cx="380" cy="640" rx="90" ry="34"/>
+            <ellipse cx="630" cy="648" rx="104" ry="36"/>
+          </g>
+          <g fill="#FFFFFF" opacity=".7">
+            <ellipse cx="290" cy="86" rx="62" ry="20"/>
+            <ellipse cx="330" cy="78" rx="38" ry="15"/>
+            <ellipse cx="690" cy="100" rx="58" ry="19"/>
+            <ellipse cx="730" cy="93" rx="34" ry="14"/>
+          </g>
+
+          <!-- ستاره‌های ریز -->
+          <g fill="#FFD978">
+            <path d="M110 250 L113 259 L122 262 L113 265 L110 274 L107 265 L98 262 L107 259 Z" opacity=".75"/>
+            <path d="M900 260 L902 267 L909 269 L902 271 L900 278 L898 271 L891 269 L898 267 Z" opacity=".65"/>
+            <circle cx="240" cy="190" r="2.6" opacity=".8"/>
+            <circle cx="760" cy="220" r="2.2" opacity=".75"/>
+            <circle cx="620" cy="120" r="2" opacity=".7"/>
+          </g>
+
+          <!-- سنگ‌های شناور کوچک -->
+          <g opacity=".7">
+            <ellipse cx="70" cy="380" rx="30" ry="14" fill="#C3B1E6"/>
+            <path d="M42 376 C48 364 66 360 82 364 C96 368 100 378 96 386 C80 394 56 392 44 386 Z" fill="#B49BE2"/>
+            <path d="M52 372 C62 366 78 366 88 370" fill="none" stroke="#E4D3FF" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="930" cy="440" rx="34" ry="15" fill="#C3B1E6"/>
+            <path d="M898 436 C904 422 924 418 942 422 C958 426 962 438 958 446 C940 454 914 452 900 446 Z" fill="#B49BE2"/>
+            <path d="M910 430 C922 424 938 424 948 428" fill="none" stroke="#E4D3FF" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <!-- تپه‌های دوردست -->
+          <path d="M0 560 Q150 470 300 552 T600 548 T1000 520 L1000 720 L0 720 Z" fill="#D9F2E3" opacity=".55"/>
+          <path d="M0 620 Q180 546 360 614 T720 608 T1000 584 L1000 720 L0 720 Z" fill="#C6EBD5" opacity=".6"/>
+
+          <!-- مسیر نقطه‌چین جادویی -->
+          <path d="M140 518 C120 392 148 300 184 236 C300 172 400 168 500 176 C640 186 762 206 818 238 C860 320 838 442 800 518 C700 560 570 570 470 558 C318 574 190 552 140 518"
+                fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" opacity=".5"/>
+          <path d="M140 518 C120 392 148 300 184 236 C300 172 400 168 500 176 C640 186 762 206 818 238 C860 320 838 442 800 518 C700 560 570 570 470 558 C318 574 190 552 140 518"
+                fill="none" stroke="#A984DC" stroke-width="4" stroke-linecap="round"
+                stroke-dasharray="2 14" opacity=".85"/>
+        </svg>
+
+        {% comment %}
+          شش کارت منطقه. کلاس map-node برای ناوبری کیبوردی جاوااسکریپت حفظ شده است.
+          موقعیت کارت‌ها در دسکتاپ با --x/--y در CSS و در موبایل با گرید چیده می‌شود.
+        {% endcomment %}
+        {% for region in regions %}
+          {% if region.locked %}
+            <div class="map-node region-card region-card--{{ region.key }} is-locked"
+                 role="link" aria-disabled="true" tabindex="0"
+                 data-locked="1" data-lock-reason="{{ region.lock_reason }}"
+                 aria-label="{{ region.zh }} — {{ region.fa }}. قفل است. {{ region.lock_reason }}">
+              <span class="region-art">
+                <img src="{% static 'assets/illustrations/regions/'|add:region.key|add:'.svg' %}"
+                     alt="" loading="lazy" decoding="async" width="340" height="250">
+                <span class="region-scrim" aria-hidden="true"></span>
+                <span class="region-flag region-flag--lock">
+                  <svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#lock"></use></svg>
+                  قفل
+                </span>
+              </span>
+              <span class="region-body">
+                <span class="region-title-row">
+                  <span class="region-zh zh" lang="zh">{{ region.zh }}</span>
+                  <span class="region-score"><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#star"></use></svg> {{ region.percent|fa }}٪</span>
+                </span>
+                <span class="region-fa">{{ region.fa }}</span>
+                <span class="region-desc">{{ region.desc }}</span>
+                <span class="region-meter" aria-hidden="true"><i style="width: {{ region.percent }}%"></i></span>
+                <span class="region-foot">
+                  <span class="region-hint">{{ region.lock_reason }}</span>
+                  <span class="region-go" aria-hidden="true"><svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#arrow"></use></svg></span>
+                </span>
+              </span>
+            </div>
+          {% else %}
+            <a class="map-node region-card region-card--{{ region.key }} is-{{ region.state }}{% if region.recommended %} is-recommended{% endif %}"
+               href="{{ region.url }}"
+               aria-label="{{ region.zh }} — {{ region.fa }}. {{ region.desc }} {{ region.state_fa }}، {{ region.percent|fa }} درصد.">
+              <span class="region-art">
+                <img src="{% static 'assets/illustrations/regions/'|add:region.key|add:'.svg' %}"
+                     alt="" loading="lazy" decoding="async" width="340" height="250">
+                <span class="region-scrim" aria-hidden="true"></span>
+                <span class="region-flag region-flag--{{ region.state }}">{{ region.state_fa }}</span>
+                {% if region.recommended %}<span class="region-ribbon">پیشنهاد امروز</span>{% endif %}
+              </span>
+              <span class="region-body">
+                <span class="region-title-row">
+                  <span class="region-zh zh" lang="zh">{{ region.zh }}</span>
+                  <span class="region-score"><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#star"></use></svg> {{ region.percent|fa }}٪</span>
+                </span>
+                <span class="region-fa">{{ region.fa }}</span>
+                <span class="region-desc">{{ region.desc }}</span>
+                <span class="region-meter" aria-hidden="true"><i style="width: {{ region.percent }}%"></i></span>
+                <span class="region-foot">
+                  <span class="region-hint">ورود به سرزمین</span>
+                  <span class="region-go" aria-hidden="true"><svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#arrow"></use></svg></span>
+                </span>
+              </span>
+            </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <div class="learn-grid">
+      <div class="learn-main">
+        {% comment %} مأموریت‌های روزانه با پاداش واقعی سرور {% endcomment %}
+        <section class="learn-panel" id="quests" aria-labelledby="quests-title">
+          <div class="panel-head">
+            <span class="panel-icon panel-icon--pink" aria-hidden="true">
+              <svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#target"></use></svg>
+            </span>
+            <div class="panel-copy">
+              <h2 id="quests-title">مأموریت‌های امروز <span class="sec-zh" lang="zh">每日任务</span></h2>
+              <p>هر مأموریت فقط یک‌بار پاداش می‌دهد و پیشرفت از رویدادهای واقعی امروز خوانده می‌شود.</p>
+            </div>
+            <span class="panel-pill">{{ quests_done|fa }} / {{ quests|length|fa }} کامل</span>
+          </div>
+
+          <div class="quest-list" role="list">
+            {% for quest in quests %}
+              <article class="quest{% if quest.done %} is-done{% endif %}" role="listitem" data-quest="{{ quest.key }}"
+                       aria-label="{{ quest.title }} — {% if quest.done %}کامل شده{% else %}{{ quest.progress|fa }} از {{ quest.target|fa }}{% endif %}">
+                <span class="quest-ico quest-ico--{{ quest.color }}" aria-hidden="true">
+                  <span class="zh" lang="zh">{{ quest.zh }}</span>
+                </span>
+                <span class="quest-body">
+                  <span class="quest-title">{{ quest.title }}</span>
+                  <span class="quest-desc">{{ quest.desc }}</span>
+                  <span class="quest-progress">
+                    <span class="quest-bar" aria-hidden="true"><i style="width: {{ quest.percent }}%"></i></span>
+                    <span class="quest-count">{{ quest.progress|fa }} / {{ quest.target|fa }}</span>
+                  </span>
+                </span>
+                <span class="quest-side">
+                  <span class="quest-xp">+{{ quest.xp|fa }} XP</span>
+                  <span class="quest-check" aria-hidden="true">
+                    {% if quest.done %}<svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#check"></use></svg>{% endif %}
+                  </span>
+                </span>
+              </article>
+            {% endfor %}
+          </div>
+
+          <div class="panel-note">
+            <span>{% if quests_done == quests|length %}همه‌ی مأموریت‌های امروز کامل شد! فردا دوباره سر بزن.{% else %}پاداش‌ها پس از تکمیل، خودکار در سرور ثبت می‌شوند.{% endif %}</span>
+            <strong>{{ metrics.quests_completed|fa }} مأموریت تا امروز</strong>
+          </div>
+        </section>
+
+        {% comment %} کارت ادامه‌ی یادگیری با داده‌ی واقعی آخرین مرور {% endcomment %}
+        <section class="continue-panel" aria-labelledby="continue-title">
+          <span class="continue-art" aria-hidden="true">
+            <svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#play"></use></svg>
+          </span>
+          <div class="continue-copy">
+            <p class="pixel">Continue learning</p>
+            <h2 id="continue-title">{{ continue_info.title }}</h2>
+            <p class="continue-meta">{{ continue_info.lesson }} · {{ continue_info.region }}</p>
+            <div class="progress" role="progressbar" aria-label="پیشرفت مسیر فعلی"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ continue_info.percent }}">
+              <i style="width: {{ continue_info.percent }}%"></i>
+            </div>
+            <p class="continue-note">
+              {{ continue_info.percent|fa }}٪ این مسیر · پیشنهاد بعدی: {{ continue_info.next_title }} · {{ continue_info.duration }}
+            </p>
+          </div>
+          <a class="continue-btn" href="{{ continue_info.url }}">
+            {% if continue_info.has_history %}ادامه بده{% else %}شروع کن{% endif %}
+            <svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#arrow"></use></svg>
+          </a>
+        </section>
+
+        {% comment %} فعالیت‌های پیشنهادی؛ لینک‌ها همان مسیرهای واقعی پروژه هستند {% endcomment %}
+        <section class="learn-panel" aria-labelledby="activities-title">
+          <div class="panel-head">
+            <span class="panel-icon panel-icon--blue" aria-hidden="true">
+              <svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#cards"></use></svg>
+            </span>
+            <div class="panel-copy">
+              <h2 id="activities-title">فعالیت‌های پیشنهادی <span class="sec-zh" lang="zh">推荐活动</span></h2>
+              <p>همه به تمرین‌های واقعی وصل‌اند؛ یکی را انتخاب کن و ماجراجویی را ادامه بده.</p>
+            </div>
+          </div>
+          <div class="activity-grid">
+            {% for activity in activities %}
+              <a class="activity activity--{{ activity.color }}" href="{{ activity.url }}">
+                <span class="activity-ico" aria-hidden="true"><span class="zh" lang="zh">{{ activity.zh }}</span></span>
+                <span class="activity-body">
+                  <span class="activity-title">{{ activity.title }}</span>
+                  <span class="activity-desc">{{ activity.desc }}</span>
+                </span>
+                <span class="activity-go" aria-hidden="true">
+                  <svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#arrow"></use></svg>
+                </span>
+              </a>
+            {% endfor %}
+          </div>
+        </section>
+      </div>
+
+      <aside class="learn-side" aria-label="پیشرفت، دستاوردها و باغ یادگیری">
+        {% comment %} مسیر HSK با درصدهای واقعی هر سطح {% endcomment %}
+        <section class="learn-panel" id="hsk" aria-labelledby="hsk-title">
+          <div class="panel-head">
+            <span class="panel-icon panel-icon--lav" aria-hidden="true">
+              <svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#trophy"></use></svg>
+            </span>
+            <div class="panel-copy">
+              <h2 id="hsk-title">مسیر HSK <span class="sec-zh" lang="zh">HSK之路</span></h2>
+              <p>پیشرفت واقعی هر سطح از واژه‌های یادگرفته‌شده.</p>
+            </div>
+          </div>
+          <div class="hsk-list">
+            {% for level in hsk_levels %}
+              <article class="hsk-row is-{{ level.status }}"
+                       aria-label="HSK {{ level.number|fa }} — {{ level.status_fa }}، {{ level.percent|fa }} درصد">
+                <span class="hsk-medal">HSK <b>{{ level.number|fa }}</b></span>
+                <span class="hsk-body">
+                  <span class="hsk-top">
+                    <strong>{{ level.name }}</strong>
+                    <span class="stamp">{{ level.status_fa }}</span>
+                  </span>
+                  <span class="progress progress--thin" role="progressbar" aria-label="پیشرفت HSK {{ level.number|fa }}"
+                        aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ level.percent }}">
+                    <i style="width: {{ level.percent }}%"></i>
+                  </span>
+                  <span class="hsk-meta">{{ level.learned|fa }} از {{ level.total|fa }} واژه · {{ level.percent|fa }}٪</span>
+                </span>
+                <span class="hsk-links">
+                  <a href="{{ level.url }}">تمرین</a>
+                  <a href="{{ level.words_url }}">واژه‌ها</a>
+                </span>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+
+        {% comment %} دستاوردها؛ نشان طلایی برای کسب‌شده و قفل برای بقیه {% endcomment %}
+        <section class="learn-panel" id="achievements" aria-labelledby="achievements-title">
+          <div class="panel-head">
+            <span class="panel-icon panel-icon--gold" aria-hidden="true">
+              <svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#star"></use></svg>
+            </span>
+            <div class="panel-copy">
+              <h2 id="achievements-title">دستاوردها <span class="sec-zh" lang="zh">成就</span></h2>
+              <p>{{ achievements|length|fa }} نشان برای قدم‌های بزرگ.</p>
+            </div>
+          </div>
+          <div class="ach-grid">
+            {% for item in achievements %}
+              <article class="ach{% if item.earned %} is-earned{% else %} is-locked{% endif %}"
+                       aria-label="{{ item.title }} — {% if item.earned %}کسب شده{% else %}{{ item.current|fa }} از {{ item.target|fa }}{% endif %}">
+                <span class="ach-badge" aria-hidden="true">
+                  {% if item.earned %}
+                    <svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#star"></use></svg>
+                  {% else %}
+                    <svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#lock"></use></svg>
+                  {% endif %}
+                </span>
+                <span class="ach-body">
+                  <span class="ach-title">{{ item.title }}</span>
+                  <span class="ach-desc">{{ item.desc }}</span>
+                  <span class="ach-bar" aria-hidden="true"><i style="width: {{ item.percent }}%"></i></span>
+                  <span class="ach-state">{% if item.earned %}کامل{% elif item.current == 0 %}قفل{% else %}{{ item.percent|fa }}٪{% endif %}</span>
+                </span>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+
+        {% comment %} باغ یادگیری: هر واژه یک گل، هر مأموریت یک ستاره {% endcomment %}
+        <section class="learn-panel garden-panel" aria-labelledby="garden-title">
+          <div class="panel-head">
+            <span class="panel-icon panel-icon--mint" aria-hidden="true">
+              <svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#flower"></use></svg>
+            </span>
+            <div class="panel-copy">
+              <h2 id="garden-title">باغ یادگیری <span class="sec-zh" lang="zh">学习花园</span></h2>
+              <p>هر واژه، یک گل؛ هر روز پیوسته، یک فانوس.</p>
+            </div>
+          </div>
+          {% if garden.empty %}
+            <p class="garden-empty">باغ هنوز خالی است. با اولین واژه‌ی یادگرفته‌شده، اولین گل را بکار.</p>
+          {% else %}
+            <div class="garden-plot">
+              <span class="garden-items" aria-hidden="true">
+                {% for item in garden.visible %}
+                  <span class="garden-item garden-item--{{ item.type }}">
+                    <svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#{{ item.type }}"></use></svg>
+                  </span>
+                {% endfor %}
+              </span>
+            </div>
+          {% endif %}
+          <div class="garden-counts">
+            <span><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#flower"></use></svg> {{ garden.flowers|fa }} گل</span>
+            <span><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#sprout"></use></svg> {{ garden.sprouts|fa }} جوانه</span>
+            <span><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#star"></use></svg> {{ garden.stars|fa }} ستاره</span>
+            <span><svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#lantern"></use></svg> {{ garden.lanterns|fa }} فانوس</span>
+          </div>
+        </section>
+
+        {% comment %} واژه‌ی امروز با تلفظ و علاقه‌مندی؛ همان منطق قبلی {% endcomment %}
+        <section class="learn-panel daily-panel" id="daily-word" aria-labelledby="daily-title">
+          <div class="panel-head">
+            <span class="panel-icon panel-icon--peach" aria-hidden="true">
+              <svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#scroll"></use></svg>
+            </span>
+            <div class="panel-copy">
+              <h2 id="daily-title">واژه‌ی امروز <span class="sec-zh" lang="zh">每日一词</span></h2>
+              <p>{{ today|date:"Y/m/d"|fa }}</p>
+            </div>
+          </div>
+          {% if daily %}
+            <div class="daily-card">
+              <div class="daily-hanzi zh" lang="zh">{{ daily.hanzi }}</div>
+              <div class="daily-copy">
+                <p class="daily-pinyin" dir="ltr">{{ daily.pinyin }}</p>
+                <h3 class="daily-mean">{{ daily.translation }}</h3>
+                {% if daily.english %}<p class="daily-english" dir="ltr">{{ daily.english }}</p>{% endif %}
+                {% if daily.example %}<p class="daily-example zh" lang="zh">{{ daily.example }}</p>{% endif %}
+                <div class="daily-tools">
+                  <button class="tool-btn speak" type="button" data-speak="{{ daily.hanzi }}">
+                    <svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#speaker"></use></svg>
+                    تلفظ
+                  </button>
+                  <button class="tool-btn fav{% if daily.is_favorite %} is-on{% endif %}" type="button"
+                          data-favorite="{{ daily.id }}"
+                          aria-pressed="{% if daily.is_favorite %}true{% else %}false{% endif %}"
+                          aria-label="{% if daily.is_favorite %}حذف از علاقه‌مندی‌ها{% else %}افزودن به علاقه‌مندی‌ها{% endif %}">
+                    <svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#heart"></use></svg>
+                    ذخیره
+                  </button>
+                  <a class="tool-btn tool-btn--ghost" href="{% url 'word-list' %}?q={{ daily.hanzi|urlencode }}">
+                    <svg aria-hidden="true"><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#book"></use></svg>
+                    دفتر واژه
+                  </a>
+                </div>
+              </div>
+            </div>
+          {% else %}
+            <div class="learn-empty">هنوز واژه‌ای برای نمایش نیست.</div>
+          {% endif %}
+        </section>
+      </aside>
+    </div>
+
+    <div class="learn-toast" id="learn-toast" role="status" aria-live="polite">
+      <span class="toast-emoji" aria-hidden="true">
+        <svg><use href="{% static 'assets/illustrations/kawaii-icons.svg' %}#trophy"></use></svg>
+      </span>
+      <span id="learn-toast-text"></span>
+    </div>
+  </main>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/learn.js' %}" defer></script>
+{% endblock %}

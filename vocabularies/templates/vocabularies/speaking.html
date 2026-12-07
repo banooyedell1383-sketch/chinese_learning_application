@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}گفتار | 中文学习乐园{% endblock %}
+
+{% block content %}
+  <header class="page-intro">
+    <div>
+      <p class="pixel">Speaking</p>
+      <h1 class="zh" lang="zh">口语练习</h1>
+      <p class="muted">تلفظ الگو را بشنو، بعد صدای خودت را ضبط کن و با آن مقایسه کن.</p>
+    </div>
+  </header>
+
+  <section class="widget" id="recorder">
+    <h2 class="widget-bar">ضبط صدا</h2>
+    <div class="widget-body">
+      <p id="rec-status" class="muted" role="status">وقتی آماده بودی ضبط را شروع کن.</p>
+      <div class="row">
+        <button class="btn btn--sm" type="button" id="rec-start">شروع ضبط</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="rec-stop" hidden>پایان ضبط</button>
+      </div>
+      <audio id="rec-audio" controls hidden></audio>
+    </div>
+  </section>
+
+  <div class="stack">
+    {% for zh, py, fa_text, en in phrases %}
+      <article class="widget phrase">
+        <div class="widget-body phrase-body">
+          <p class="phrase-zh zh" lang="zh">{{ zh }}</p>
+          <div>
+            <p class="daily-py" dir="ltr">{{ py }}</p>
+            <p>{{ fa_text }}</p>
+            <p class="vcard-en" dir="ltr">{{ en }}</p>
+            <button class="speak" type="button" data-speak="{{ zh }}" data-track="speaking" data-track-ref="speaking-{{ forloop.counter }}">پخش تلفظ</button>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% endblock %}

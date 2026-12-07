@@ -1,0 +1,180 @@
+{% load fa %}
+<section class="profile-card profile-card--intro">
+  <div class="profile-card-head">
+    <div>
+      <p class="pixel">My profile · 我的资料</p>
+      <h2>کارت بازیکن من</h2>
+    </div>
+    <span class="profile-card-chip">🐼 {{ profile.avatar }} · {{ goal_display }}</span>
+  </div>
+  <div class="profile-card-body">
+    <div class="profile-summary-grid">
+      <div class="profile-summary-item">
+        <span aria-hidden="true">📖</span>
+        <strong>{{ stats.learned|fa }}</strong>
+        <small>واژه‌ی یادگرفته</small>
+      </div>
+      <div class="profile-summary-item">
+        <span aria-hidden="true">🔁</span>
+        <strong>{{ stats.reviewed|fa }}</strong>
+        <small>مرور ثبت‌شده</small>
+      </div>
+      <div class="profile-summary-item">
+        <span aria-hidden="true">🔥</span>
+        <strong>{{ stats.streak_days|fa }}</strong>
+        <small>روز زنجیره</small>
+      </div>
+      <div class="profile-summary-item">
+        <span aria-hidden="true">💗</span>
+        <strong>{{ stats.favorites|fa }}</strong>
+        <small>واژه‌ی ذخیره‌شده</small>
+      </div>
+    </div>
+    <p class="profile-summary-note">
+      این کارت از فعالیت واقعی تو ساخته می‌شود. برای دیدن جزئیات بیشتر،
+      <a href="{% url 'profile-progress' %}">پیشرفت من</a> را باز کن.
+    </p>
+  </div>
+</section>
+
+<form class="profile-edit-form" method="post" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+    <div class="alert" role="alert">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16h.01"/></svg>
+      <div>{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+    </div>
+  {% endif %}
+
+  <section class="profile-card">
+    <div class="profile-card-head">
+      <div>
+        <p class="pixel">Identity</p>
+        <h2>مشخصات من <span class="zh" lang="zh">我的身份</span></h2>
+      </div>
+      <span class="profile-card-chip profile-card-chip--pink">✨ شخصی‌سازی</span>
+    </div>
+
+    <div class="profile-card-body">
+      <div class="profile-edit-grid">
+        <div class="profile-fields">
+          <div class="field {% if form.display_name.errors %}has-error{% endif %}">
+            <label for="{{ form.display_name.id_for_label }}">نام نمایشی</label>
+            {{ form.display_name }}
+            {% for error in form.display_name.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+            <p class="field-hint">اگر خالی باشد، نام کاربری‌ات نمایش داده می‌شود.</p>
+          </div>
+
+          <div class="field {% if form.email.errors %}has-error{% endif %}">
+            <label for="{{ form.email.id_for_label }}">ایمیل</label>
+            {{ form.email }}
+            {% for error in form.email.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+            <p class="field-hint">برای ورود و بازیابی رمز عبور استفاده می‌شود.</p>
+          </div>
+
+          <div class="field {% if form.bio.errors %}has-error{% endif %}">
+            <label for="{{ form.bio.id_for_label }}">درباره‌ی من</label>
+            {{ form.bio }}
+            {% for error in form.bio.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+            <p class="field-hint">یک جمله‌ی کوتاه و دوست‌داشتنی از خودت بنویس.</p>
+          </div>
+        </div>
+
+        <div class="profile-avatar-editor">
+          <span class="form-label" id="avatar-label">آواتار بازیکن</span>
+          <p class="profile-avatar-note">یک کارت آماده انتخاب کن یا عکس دلخواهت را بارگذاری کن.</p>
+
+          <div class="avatar-grid" role="radiogroup" aria-labelledby="avatar-label">
+            {% for radio in form.avatar %}
+              <label class="avatar-card" for="{{ radio.id_for_label }}" title="{{ radio.choice_label }}">
+                {{ radio.tag }}
+                <span class="avatar-emoji" aria-hidden="true">{{ radio.data.value }}</span>
+                <span>{{ radio.choice_label }}</span>
+              </label>
+            {% endfor %}
+          </div>
+          {% for error in form.avatar.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+
+          <div class="avatar-upload-box">
+            <div class="avatar-upload-current">
+              {% if profile.avatar_image %}
+                <img id="avatar-current-preview" src="{{ profile.avatar_image.url }}" alt="عکس فعلی {{ profile.name }}">
+              {% else %}
+                <span id="avatar-current-preview" class="avatar-upload-placeholder" aria-hidden="true">🖼️</span>
+              {% endif %}
+              <div>
+                <strong>عکس اختصاصی</strong>
+                <p>PNG، JPG یا WebP · حداکثر ۳ مگابایت</p>
+              </div>
+            </div>
+            <div class="field field--file {% if form.avatar_image.errors %}has-error{% endif %}">
+              <label for="{{ form.avatar_image.id_for_label }}">بارگذاری عکس آواتار</label>
+              {{ form.avatar_image }}
+              {% for error in form.avatar_image.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="avatar-file-preview" id="avatar-file-preview-wrap" hidden>
+              <img id="avatar-file-preview" alt="پیش‌نمایش عکس انتخاب‌شده">
+              <span>پیش‌نمایش عکس جدید</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="profile-card">
+    <div class="profile-card-head">
+      <div>
+        <p class="pixel">Learning path</p>
+        <h2>مسیر یادگیری <span class="zh" lang="zh">学习路径</span></h2>
+      </div>
+      <span class="profile-card-chip profile-card-chip--mint">🗺️ {{ goal_display }}</span>
+    </div>
+
+    <div class="profile-card-body">
+      <div class="profile-learning-grid">
+        <div class="field {% if form.prior_study.errors %}has-error{% endif %}">
+          <label for="{{ form.prior_study.id_for_label }}">پیشینه‌ی یادگیری</label>
+          {{ form.prior_study }}
+          {% for error in form.prior_study.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="field {% if form.current_level.errors %}has-error{% endif %}">
+          <label for="{{ form.current_level.id_for_label }}">سطح فعلی</label>
+          {{ form.current_level }}
+          {% for error in form.current_level.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="field {% if form.target_hsk.errors %}has-error{% endif %}">
+          <label for="{{ form.target_hsk.id_for_label }}">هدف HSK</label>
+          {{ form.target_hsk }}
+          {% for error in form.target_hsk.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="field {% if form.goal.errors %}has-error{% endif %}">
+          <label for="{{ form.goal.id_for_label }}">هدف یادگیری</label>
+          {{ form.goal }}
+          {% for error in form.goal.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div class="field {% if form.daily_minutes.errors %}has-error{% endif %}">
+          <label for="{{ form.daily_minutes.id_for_label }}">زمان روزانه</label>
+          {{ form.daily_minutes }}
+          {% for error in form.daily_minutes.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+        </div>
+      </div>
+
+      <p class="profile-hint-card">
+        <span aria-hidden="true">💡</span>
+        برای رسیدن به {{ target_display }}، روزی {{ daily_minutes_display }} تمرین کوتاه از یک جلسه‌ی طولانی بهتر است.
+      </p>
+    </div>
+  </section>
+
+  <div class="profile-form-actions">
+    <button class="btn" type="submit">ذخیره‌ی تغییرات</button>
+    <a class="btn btn--sm btn--ghost" href="{% url 'profile-goals' %}">ویرایش اهداف</a>
+    <a class="btn btn--sm btn--ghost" href="{% url 'home' %}">بازگشت به خانه</a>
+  </div>
+</form>
